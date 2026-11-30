@@ -73,13 +73,13 @@ export const aboutContent = {
     label: 'Guiding Purpose',
     mission: {
       title: 'Our Mission',
-      statement: 'To empower organizations to scale with confidence by placing transformational executive leaders and establishing airtight statutory payroll governance.',
-      context: 'We exist to eliminate the talent shortages and regulatory liabilities that impede strategic corporate expansion.',
+      statement: 'To connect businesses with the right talent by identifying individuals who bring expertise, leadership potential, and a commitment to growth.',
+      context: 'Through strategic recruitment and reliable payroll solutions, we aim to help organizations build stronger teams, streamline workforce operations, and achieve sustainable success.',
     },
     vision: {
       title: 'Our Vision',
-      statement: 'To be the most trusted corporate workforce consultancy, renowned for discretion, institutional standards, and enduring client partnerships.',
-      context: 'Setting the benchmark for how corporate recruitment and payroll governance operate as unified value drivers.',
+      statement: 'To become a trusted recruitment and payroll partner, recognized for connecting businesses with quality professionals who demonstrate leadership potential, drive organizational growth, and shape the future of business.',
+      context: 'We aspire to help organizations build exceptional teams and achieve lasting success through the power of the right talent.',
     },
   },
 

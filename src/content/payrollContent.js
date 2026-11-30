@@ -23,18 +23,18 @@ export const payrollContent = {
     openGraph: {
       title: 'Payroll Administration & Workforce Records | TECHORA Consultant',
       description: 'Structured administrative payroll support and compensation record management.',
-      image: 'https://techora.consulting/images/services/payroll-hero.webp',
+      image: 'https://techora.consulting/images/services/payroll-subpage-real.jpg',
       type: 'website'
     }
   },
 
   hero: {
     eyebrow: 'Workforce Administration Practice',
-    h1: 'Simplify Payroll. Support Your Workforce.',
-    supportingText: 'Explore payroll support designed to help businesses manage compensation workflows and workforce records.',
+    h1: 'Simplifying Payroll. Strengthening Workforce Management.',
+    supportingText: 'We deliver reliable payroll solutions that simplify salary processing, statutory compliance, employee records, and workforce administration.',
     primaryCtaText: 'Discuss Payroll Requirements',
     primaryCtaLink: '#contact-section',
-    image: '/images/services/payroll-hero.webp',
+    image: '/images/services/payroll-subpage-real.jpg',
     imageAlt: 'Payroll operations specialists reviewing compensation spreadsheets and corporate workforce records'
   },
 
@@ -103,7 +103,7 @@ export const payrollContent = {
         desc: 'Administrative calculations for final salary settlements, notice periods, and leave encashment registers upon client approval.'
       }
     ],
-    image: '/images/services/payroll-records.webp',
+    image: '/images/services/payroll-records-real.jpg',
     imageAlt: 'Auditable payroll ledgers and salary computation records on screen'
   },
 

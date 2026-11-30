@@ -133,79 +133,140 @@ export default function Careers({ onOpenConsultModal }) {
 
   return (
     <div style={{ backgroundColor: 'var(--white)', minHeight: '100vh', paddingBottom: '96px' }}>
-      {/* 1. Full-Bleed Hero (careers-young-team) */}
+      {/* 1. Full-Bleed Architectural Leadership Hero Banner */}
       <section
         style={{
           position: 'relative',
           width: '100%',
-          minHeight: '440px',
+          minHeight: '480px',
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
           backgroundColor: 'var(--navy-950)',
         }}
       >
-        <div
+        {/* Full-Width & Full-Height Architectural Corporate Glass Facade Photo */}
+        <img
+          src="/images/careers/careers-hero-banner.jpg"
+          alt="Curved modern reflective corporate glass tower facade representing growth and leadership"
+          width="1600"
+          height="1068"
+          fetchPriority="high"
           style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
+            inset: 0,
             width: '100%',
             height: '100%',
-            zIndex: 1,
-          }}
-        >
-          <img
-            src="/images/careers-team-clean.webp?v=1"
-            alt="Young Indian professionals collaborating at TECHORA"
-            width="2400"
-            height="1350"
-            fetchPriority="high"
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center 30%',
-            }}
-          />
-        </div>
-
-        {/* Directional Overlay */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            background: 'linear-gradient(90deg, rgba(7, 20, 38, 0.92) 0%, rgba(7, 20, 38, 0.72) 48%, rgba(7, 20, 38, 0.25) 85%)',
-            zIndex: 2,
+            objectFit: 'cover',
+            objectPosition: 'center 55%',
+            zIndex: 0,
           }}
         />
 
-        <div className="container" style={{ position: 'relative', zIndex: 3, paddingTop: '64px', paddingBottom: '64px' }}>
-          <div style={{ maxWidth: '680px' }}>
-            <SectionHeading
-              variant="on-dark"
-              label={t('careers.hero.eyebrow', 'Careers at TECHORA')}
-              title={t('careers.hero.title', 'Open Positions & Professional Appointments')}
-              italicWord="Appointments"
-              subtitle={t('careers.hero.subtitle', 'Join an established consulting team advising corporate enterprises on leadership recruitment, workforce planning, and statutory payroll governance.')}
+        {/* Smooth Left-to-Right Directional Scrim */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(90deg, rgba(7, 20, 38, 0.88) 0%, rgba(7, 20, 38, 0.58) 48%, rgba(7, 20, 38, 0.12) 100%)',
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
+
+        <div
+          className="container"
+          style={{
+            position: 'relative',
+            zIndex: 2,
+            paddingTop: '64px',
+            paddingBottom: '76px',
+          }}
+        >
+          <div style={{ maxWidth: '820px' }}>
+            <div
+              style={{
+                width: '56px',
+                height: '4px',
+                borderRadius: '99px',
+                background: 'linear-gradient(90deg, #38BDF8 0%, #0284C7 100%)',
+                marginBottom: '16px',
+                boxShadow: '0 2px 12px rgba(56, 189, 248, 0.45)',
+              }}
             />
+            <h1
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: 'clamp(2.2rem, 4vw, 3.4rem)',
+                fontWeight: 800,
+                color: '#FFFFFF',
+                lineHeight: 1.14,
+                letterSpacing: '-0.025em',
+                margin: 0,
+                textShadow: '0 4px 24px rgba(0, 0, 0, 0.5)',
+                textWrap: 'balance',
+              }}
+            >
+              Shape Your Potential.
+              <br />
+              Become a Leader of{' '}
+              <span style={{ color: '#38BDF8' }}>Tomorrow.</span>
+            </h1>
           </div>
         </div>
       </section>
 
-      {/* 2. Sticky Live Filter Bar (No "Filter" Button) */}
+      {/* Careers Intro Statement */}
+      <section
+        style={{
+          backgroundColor: 'var(--white)',
+          padding: '64px 0',
+          borderBottom: '1px solid var(--line)',
+        }}
+        aria-label="Careers Philosophy"
+      >
+        <div className="container">
+          <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
+            <div
+              style={{
+                width: '48px',
+                height: '3px',
+                borderRadius: '99px',
+                background: 'linear-gradient(90deg, #0284C7 0%, #38BDF8 100%)',
+                margin: '0 auto 22px auto',
+              }}
+            />
+            <p
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 'clamp(1.06rem, 1.35vw, 1.2rem)',
+                lineHeight: 1.82,
+                color: '#1E293B',
+                margin: '0 auto',
+                maxWidth: '860px',
+                textAlign: 'center',
+              }}
+            >
+              At TECHORA, we see beyond qualifications and experience to recognize the potential in every individual. We connect talented professionals with opportunities that challenge them, strengthen their capabilities, and bring out their leadership qualities. Whether you are taking your first career step or advancing to the next level, we aim to help you grow with purpose, achieve your ambitions, and become one of the leaders shaping tomorrow.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Sticky Live Filter Bar (Frosted Glass) */}
       <div
         style={{
           position: 'sticky',
           top: 'var(--nav-height, 72px)',
           zIndex: 40,
-          backgroundColor: 'var(--white)',
-          borderBottom: '1px solid var(--line)',
-          boxShadow: '0 4px 16px rgba(7, 20, 38, 0.04)',
-          padding: '16px 0',
+          backgroundColor: 'rgba(255, 255, 255, 0.92)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
+          borderBottom: '1px solid #E2E8F0',
+          boxShadow: '0 8px 24px -6px rgba(7, 20, 38, 0.06)',
+          padding: '18px 0',
         }}
       >
         <div className="container">
@@ -359,7 +420,7 @@ export default function Careers({ onOpenConsultModal }) {
       </div>
 
       {/* 3. Open Positions Editorial Ruled List */}
-      <section style={{ paddingTop: '56px' }}>
+      <section id="open-positions" style={{ paddingTop: '56px', scrollMarginTop: '140px' }}>
         <div className="container">
           <div style={{ marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
             <h2
@@ -494,11 +555,12 @@ export default function Careers({ onOpenConsultModal }) {
                                 key={sIdx}
                                 style={{
                                   fontSize: '0.75rem',
-                                  padding: '3px 8px',
-                                  backgroundColor: 'var(--mist)',
-                                  borderRadius: '3px',
+                                  fontWeight: 600,
+                                  padding: '4px 11px',
+                                  backgroundColor: '#F1F5F9',
+                                  borderRadius: '9999px',
                                   color: 'var(--navy-900)',
-                                  border: '1px solid var(--line)',
+                                  border: '1px solid #E2E8F0',
                                 }}
                               >
                                 {skill}
@@ -581,6 +643,8 @@ export default function Careers({ onOpenConsultModal }) {
                         ) : (
                           <Link
                             to={`/careers/apply/${job.id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="btn-navy"
                             style={{
                               padding: '11px 22px',
@@ -630,6 +694,8 @@ export default function Careers({ onOpenConsultModal }) {
                         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                           <Link
                             to={`/careers/apply/${job.id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="btn-navy"
                             style={{ padding: '10px 20px', fontSize: '0.875rem' }}
                           >
@@ -652,6 +718,10 @@ export default function Careers({ onOpenConsultModal }) {
           to { opacity: 1; transform: translateY(0); }
         }
         @media (max-width: 900px) {
+          .careers-hero-grid {
+            grid-template-columns: 1fr !important;
+            gap: 32px !important;
+          }
           .careers-filters-grid {
             grid-template-columns: 1fr 1fr !important;
           }

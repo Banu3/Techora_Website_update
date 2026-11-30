@@ -66,7 +66,7 @@ export default function FAQAccordion({
         />
       )}
 
-      <div className="container" style={{ maxWidth: '920px' }}>
+      <div className="container">
         <div style={{ marginBottom: '44px' }}>
           <SectionLabel num={sectionNumber} label={label} />
           {heading && (

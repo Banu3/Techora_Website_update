@@ -16,6 +16,13 @@ export const features = {
   // false = locked mode (disabled nav item with lock icon + tooltip, editorial locked page at /clients)
   // true = active mode (standard nav link and client network directory)
   clientsEnabled: false,
+
+  // Profile sections activation switches
+  // false = locked mode (disabled nav dropdown item with lock icon, editorial locked page)
+  // true = active mode
+  legacyEnabled: false,
+  leadershipEnabled: false,
 };
 
 export default features;
+

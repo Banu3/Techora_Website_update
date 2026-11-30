@@ -6,13 +6,13 @@ const HERO_SLIDES = [
   {
     id: 1,
     align: 'left',
-    eyebrow: '01 • RETAINED EXECUTIVE SEARCH',
-    headlineMain: 'Talent',
-    headlineAccent: 'Acquisition',
+    eyebrow: '01 • TALENT ACQUISITION & SEARCH',
+    headlineMain: 'Connecting the Right Talent',
+    headlineAccent: 'with the Right Opportunities.',
     theme: 'serif-prestige',
     icon: Sparkles,
     description:
-      'Securing key professionals requires more than matching resumes; it demands deep sector intelligence, discreet relationship management, and an understanding of organizational culture.',
+      'We specialize in identifying, attracting, and recruiting skilled professionals who align with your business goals. Our strategic approach helps organizations build high-performing teams and discover talent with the potential to lead and grow.',
     buttonText: 'Know More',
     buttonLink: '/services/recruitment',
     image: '/images/hero-1-handshake.webp',
@@ -21,13 +21,13 @@ const HERO_SLIDES = [
   {
     id: 2,
     align: 'left', // Executives are on the right; text on the left over the scenic window leaves faces completely clear
-    eyebrow: '02 • STATUTORY AUDIT & COMPLIANCE',
-    headlineMain: 'Payroll Solutions &',
-    headlineAccent: 'Statutory Governance',
+    eyebrow: '02 • STATUTORY PAYROLL MANAGEMENT',
+    headlineMain: 'Payroll Excellence.',
+    headlineAccent: 'Powered by Precision.',
     theme: 'geometric-vault',
     icon: ShieldCheck,
     description:
-      'Protecting enterprise reputation through disciplined payroll administration, tax withholdings, and statutory oversight. We support multi-jurisdictional teams with complete audit transparency.',
+      'We deliver reliable payroll management solutions designed to ensure accurate salary processing, efficient administration, and confidential handling of employee information. Our structured approach helps businesses maintain payroll accuracy, support compliance requirements, and focus on their core operations.',
     buttonText: 'Know More',
     buttonLink: '/services/payroll',
     image: '/images/hero-4-recruiter-candidate.webp',
@@ -36,30 +36,30 @@ const HERO_SLIDES = [
   {
     id: 3,
     align: 'right', // Real corporate leadership team assembled on the left; text on the right
-    eyebrow: '03 • INSTITUTIONAL ADVISORY',
-    headlineMain: 'Governance Precision',
-    headlineAccent: 'and Discretion',
+    eyebrow: '03 • STRATEGIC TALENT ADVISORY',
+    headlineMain: 'Connecting the Right Talent',
+    headlineAccent: 'with the Right Opportunities.',
     theme: 'editorial-italic',
-    icon: Lock,
+    icon: Sparkles,
     description:
-      'To provide corporate leaders with dependable talent intelligence, rigorous compliance governance, and bespoke workforce advisory that drives measurable enterprise advancement.',
+      'We specialize in identifying, attracting, and recruiting skilled professionals who align with your business goals. Our strategic approach helps organizations build high-performing teams and discover talent with the potential to lead and grow.',
     buttonText: 'Know More',
-    buttonLink: '/profile/about-us',
+    buttonLink: '/services/recruitment',
     image: '/images/home/hero-strategy-conference.webp',
     alt: 'Executive corporate leadership team assembled for strategic advisory and governance conference',
   },
   {
     id: 4,
     align: 'right', // Authentic executive boardroom conference; text on the right
-    eyebrow: '04 • WORKFORCE INTELLIGENCE',
-    headlineMain: 'Strategic Workforce',
-    headlineAccent: 'Advisory',
+    eyebrow: '04 • CORPORATE PAYROLL GOVERNANCE',
+    headlineMain: 'Payroll Excellence.',
+    headlineAccent: 'Powered by Precision.',
     theme: 'display-modern',
-    icon: Compass,
+    icon: ShieldCheck,
     description:
-      'Partner-led consultation, data-backed talent mapping, and direct integration with corporate compliance teams to achieve dependable operational outcomes across regulated sectors.',
+      'We deliver reliable payroll management solutions designed to ensure accurate salary processing, efficient administration, and confidential handling of employee information. Our structured approach helps businesses maintain payroll accuracy, support compliance requirements, and focus on their core operations.',
     buttonText: 'Know More',
-    buttonLink: '/partner-with-us',
+    buttonLink: '/services/payroll',
     image: '/images/clients-meeting-room-v2.webp',
     alt: 'Corporate executives and advisors in institutional board meeting discussion',
   },
@@ -68,7 +68,6 @@ const HERO_SLIDES = [
 import { useSiteContent } from '../../context/SiteContentContext';
 
 export default function HomeHero() {
-  const { t } = useSiteContent();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [prevSlide, setPrevSlide] = useState(null);
   const [transitionKey, setTransitionKey] = useState(0);
@@ -76,17 +75,7 @@ export default function HomeHero() {
   const [isPaused, setIsPaused] = useState(false);
   const totalSlides = HERO_SLIDES.length;
 
-  const slides = HERO_SLIDES.map((slide, idx) => {
-    const key = `slide${idx + 1}`;
-    return {
-      ...slide,
-      eyebrow: t(`home.hero.${key}.eyebrow`, slide.eyebrow),
-      headlineMain: t(`home.hero.${key}.headlineMain`, slide.headlineMain),
-      headlineAccent: t(`home.hero.${key}.headlineAccent`, slide.headlineAccent),
-      description: t(`home.hero.${key}.description`, slide.description),
-      buttonText: t(`home.hero.${key}.buttonText`, slide.buttonText),
-    };
-  });
+  const slides = HERO_SLIDES;
 
   // Preload all 4 corporate people images
   useEffect(() => {
@@ -258,7 +247,7 @@ export default function HomeHero() {
         <div
           className={`hero-text-col hero-text-col-${activeSlideData.align}`}
           style={{
-            maxWidth: '520px',
+            maxWidth: '620px',
             width: '100%',
           }}
         >
@@ -269,29 +258,30 @@ export default function HomeHero() {
             return (
               <div
                 key={`text-${slide.id}-${transitionKey}`}
-                className={`hero-slide-active-content theme-${slide.theme}`}
+                className="hero-editorial-wrap"
               >
-                {/* Bespoke Headline Typography per Slide */}
-                <h1 className={`hero-headline headline-${slide.theme}`}>
-                  <span className="headline-main">{slide.headlineMain}</span>{' '}
-                  <span className="headline-accent">{slide.headlineAccent}</span>
+                {/* 1. Bold Clean Headline (Slightly larger font) */}
+                <h1 className="hero-editorial-headline">
+                  <span className="headline-main-text">{slide.headlineMain}</span>{' '}
+                  <span className="headline-accent-text">{slide.headlineAccent}</span>
                 </h1>
 
-                {/* Bespoke Glass Card per Slide */}
-                <div className={`hero-desc-glass-card card-${slide.theme}`}>
-                  <p className="hero-desc-paragraph">
-                    {slide.description}
-                  </p>
-                </div>
+                {/* 3. Sleek Accent Line */}
+                <div className="hero-editorial-bar" />
 
-                {/* Action Button */}
-                <div className="hero-btn-wrap">
+                {/* 4. Pure Flowing Description */}
+                <p className="hero-editorial-desc">
+                  {slide.description}
+                </p>
+
+                {/* 5. Transparent Glass Action Button ("Know More") */}
+                <div className="hero-editorial-action">
                   <Link
                     to={slide.buttonLink}
-                    className={`btn-hero-action btn-theme-${slide.theme}`}
+                    className="btn-hero-transparent"
                   >
                     <span>{slide.buttonText}</span>
-                    <ArrowRight size={15} style={{ marginLeft: '6px' }} />
+                    <ArrowRight size={18} className="btn-arrow" />
                   </Link>
                 </div>
               </div>
@@ -318,6 +308,21 @@ export default function HomeHero() {
       >
         <ChevronRight size={26} strokeWidth={2.4} />
       </button>
+
+      {/* 4. Sleek Slide Progress Dots (Bottom Center) */}
+      <div className="hero-bottom-dots" role="tablist" aria-label="Slide pagination">
+        {slides.map((s, idx) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={idx === currentSlide}
+            aria-label={`Go to slide ${idx + 1}`}
+            onClick={() => changeSlide(idx)}
+            className={`slider-dot-btn ${idx === currentSlide ? 'active' : ''}`}
+          />
+        ))}
+      </div>
 
       <style>{`
         /* ==========================================================================
@@ -409,30 +414,54 @@ export default function HomeHero() {
           );
         }
 
-        /* Gutter spacing to clear the side square arrows */
+        /* Gutter spacing to clear the side square arrows cleanly */
         .hero-text-col-left {
           margin-right: auto;
-          margin-left: clamp(24px, 4.5vw, 64px);
+          margin-left: clamp(68px, 6vw, 100px);
           text-align: left;
         }
 
         .hero-text-col-right {
           margin-left: auto;
-          margin-right: clamp(24px, 4.5vw, 64px);
+          margin-right: clamp(68px, 6vw, 100px);
           text-align: left;
         }
 
         /* ==========================================================================
-           3. CHOREOGRAPHED TOP-TO-BOTTOM CASCADE
+           3. CHOREOGRAPHED STAGGERED SLIDE CONTENT REVEAL
            ========================================================================== */
-        @keyframes contentCascadeDown {
+        @keyframes heroRevealSlideUp {
           0% {
             opacity: 0;
-            transform: translateY(-24px);
+            transform: translateY(28px);
+            filter: blur(4px);
           }
           100% {
             opacity: 1;
             transform: translateY(0);
+            filter: blur(0);
+          }
+        }
+
+        @keyframes heroBarExpand {
+          0% {
+            opacity: 0;
+            transform: scaleX(0);
+          }
+          100% {
+            opacity: 1;
+            transform: scaleX(1);
+          }
+        }
+
+        @keyframes heroActionPop {
+          0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.96);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
           }
         }
 
@@ -460,209 +489,213 @@ export default function HomeHero() {
           color: #38bdf8;
         }
 
-        /* Base Headline */
-        .hero-headline {
-          margin-bottom: 20px;
+        /* ==========================================================================
+           3. CLEAN EDITORIAL HERO TYPOGRAPHY (No Box, Pure Luxury Layout)
+           ========================================================================== */
+        .hero-editorial-wrap {
+          width: 100%;
+        }
+
+        /* Category / Practice Tag */
+        .hero-slide-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 16px;
+          border-radius: 9999px;
+          background: rgba(56, 189, 248, 0.12);
+          border: 1px solid rgba(56, 189, 248, 0.35);
+          color: #7dd3fc;
+          font-family: var(--font-body);
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          margin-bottom: 18px;
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-slide-tag-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #38bdf8;
+          box-shadow: 0 0 8px #38bdf8;
+        }
+
+        .hero-editorial-headline {
+          font-family: var(--font-body) !important;
+          font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+          font-weight: 800 !important;
+          color: #FFFFFF;
           line-height: 1.15;
-          letter-spacing: -0.02em;
-          text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+          letter-spacing: -0.025em;
+          margin: 0 0 16px 0;
+          text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85);
           text-wrap: balance;
-          animation: contentCascadeDown 850ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
         }
 
-        /* Slide 1: Serif Prestige Typography */
-        .headline-serif-prestige {
-          font-family: var(--font-heading);
-          font-size: clamp(2.3rem, 4.2vw, 3.65rem);
-          font-weight: 700;
-          color: #FFFFFF;
-        }
-        .headline-serif-prestige .headline-accent {
-          color: #38bdf8;
-          font-style: italic;
+        .hero-editorial-headline .headline-main-text {
           display: block;
+          color: #FFFFFF;
+          animation: heroRevealSlideUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
         }
 
-        /* Slide 2: Geometric Vault Bold */
-        .headline-geometric-vault {
-          font-family: var(--font-body);
-          font-size: clamp(2.05rem, 3.6vw, 3.15rem);
+        .hero-editorial-headline .headline-accent-text {
+          display: block;
+          background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
           font-weight: 800;
-          color: #FFFFFF;
-          letter-spacing: -0.03em;
-        }
-        .headline-geometric-vault .headline-accent {
-          color: #67e8f9;
-          display: block;
+          margin-top: 4px;
+          animation: heroRevealSlideUp 720ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
         }
 
-        /* Slide 3: Editorial Italic */
-        .headline-editorial-italic {
-          font-family: var(--font-heading);
-          font-size: clamp(2.2rem, 3.9vw, 3.45rem);
-          font-weight: 700;
-          color: #FFFFFF;
-        }
-        .headline-editorial-italic .headline-accent {
-          font-style: italic;
-          color: #93c5fd;
-          display: block;
-        }
-
-        /* Slide 4: Display Modern (Exact to image 1) */
-        .headline-display-modern {
-          font-family: var(--font-body);
-          font-size: clamp(2.2rem, 3.9vw, 3.4rem);
-          font-weight: 800;
-          color: #FFFFFF;
-          letter-spacing: -0.02em;
-        }
-        .headline-display-modern .headline-accent {
-          color: #FFFFFF;
-          display: block;
-        }
-
-        /* ==========================================================================
-           4. BESPOKE GLASS CARDS PER SLIDE
-           ========================================================================== */
-        .hero-desc-glass-card {
-          margin-bottom: 26px;
-          padding: 18px 22px;
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
-          animation: contentCascadeDown 900ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
-        }
-
-        /* Card 1: Top luminous border */
-        .card-serif-prestige {
-          background: rgba(7, 20, 38, 0.62);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-top: 3px solid #38bdf8;
-          border-radius: 4px;
-        }
-
-        /* Card 2: Cyan Vault Dual Border */
-        .card-geometric-vault {
-          background: rgba(11, 31, 58, 0.68);
-          border: 1px solid rgba(103, 232, 249, 0.2);
-          border-left: 4px solid #06b6d4;
-          border-radius: 0 8px 8px 0;
-        }
-
-        /* Card 3: Minimal Frost with Soft Glow */
-        .card-editorial-italic {
-          background: rgba(7, 20, 38, 0.58);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          border-left: 3px solid #60a5fa;
+        .hero-editorial-bar {
+          width: 52px;
+          height: 4px;
+          background: linear-gradient(90deg, #38bdf8, #0066cc);
           border-radius: 2px;
+          margin-bottom: 22px;
+          box-shadow: 0 2px 14px rgba(56, 189, 248, 0.5);
+          transform-origin: left center;
+          animation: heroBarExpand 600ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
         }
 
-        /* Card 4: High-contrast Blue Slate (Matches image 1) */
-        .card-display-modern {
-          background: rgba(7, 20, 38, 0.68);
-          border: 1px solid rgba(56, 189, 248, 0.2);
-          border-left: 3.5px solid #38bdf8;
-          border-radius: 0 8px 8px 0;
-        }
-
-        .hero-desc-paragraph {
+        .hero-editorial-desc {
           font-family: var(--font-body);
-          font-size: clamp(0.95rem, 1.35vw, 1.08rem);
-          line-height: 1.62;
-          color: rgba(255, 255, 255, 0.95);
-          margin: 0;
+          font-size: clamp(1rem, 1.2vw, 1.125rem);
+          line-height: 1.74;
+          color: rgba(255, 255, 255, 0.94);
+          text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+          margin: 0 0 32px 0;
           text-wrap: pretty;
+          max-width: 560px;
+          animation: heroRevealSlideUp 720ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
         }
 
-        .hero-btn-wrap {
-          animation: contentCascadeDown 900ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+        .hero-editorial-action {
+          display: flex;
+          align-items: center;
+          animation: heroActionPop 680ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both;
         }
 
-        /* ==========================================================================
-           5. PILL BUTTONS PER SLIDE
-           ========================================================================== */
-        .btn-hero-action {
+        /* Transparent Glass Pill Action Button */
+        .btn-hero-transparent {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 6px;
-          background-color: rgba(255, 255, 255, 0.12);
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          color: #FFFFFF;
+          gap: 12px;
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          color: #FFFFFF !important;
           font-family: var(--font-body);
-          font-size: 0.95rem;
+          font-size: 1.02rem;
           font-weight: 700;
-          padding: 12px 32px;
+          padding: 13px 34px;
           border-radius: 9999px;
-          border: 1.5px solid rgba(255, 255, 255, 0.9);
+          border: 1.5px solid rgba(255, 255, 255, 0.85);
           cursor: pointer;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
           transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
           text-decoration: none;
+          letter-spacing: 0.01em;
         }
 
-        .btn-hero-action:hover {
-          background-color: #FFFFFF;
-          color: var(--navy-950);
-          transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-
-        .btn-theme-geometric-vault:hover {
-          background-color: #06b6d4;
-          border-color: #06b6d4;
-          color: #071426;
-        }
-
-        .btn-theme-serif-prestige:hover {
-          background-color: #38bdf8;
+        .btn-hero-transparent:hover {
+          background: rgba(255, 255, 255, 0.16);
           border-color: #38bdf8;
-          color: #071426;
+          color: #38bdf8 !important;
+          transform: translateY(-2px);
+          box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-hero-transparent:hover .btn-arrow {
+          transform: translateX(4px);
+        }
+
+        .btn-arrow {
+          transition: transform 0.22s ease;
+        }
+
+        @media (max-width: 768px) {
+          .hero-editorial-headline {
+            font-size: 1.55rem;
+          }
+          .hero-editorial-desc {
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+          }
+          .btn-hero-solid {
+            width: 100%;
+            padding: 12px 24px;
+          }
         }
 
         /* ==========================================================================
-           6. TRANSPARENT GLASS SQUARE ARROWS (Matches image 2, slightly bigger)
+           6. SKY-BLUE FROSTED GLASS ARROWS (Unified Left & Right Style)
            ========================================================================== */
         .ref-square-arrow {
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
           z-index: 15;
-          width: 52px;
-          height: 58px;
-          border-radius: 4px;
-          background: rgba(7, 20, 38, 0.42);
+          width: 50px;
+          height: 60px;
+          border-radius: 6px;
+          background: rgba(47, 164, 231, 0.28);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           color: #FFFFFF;
-          border: 1.5px solid rgba(255, 255, 255, 0.45);
+          border: 1.5px solid rgba(56, 189, 248, 0.85);
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(56, 189, 248, 0.25);
           transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .ref-square-arrow:hover {
-          background: rgba(47, 164, 231, 0.4);
-          border-color: #38bdf8;
+          background: rgba(47, 164, 231, 0.52);
+          border-color: #7DD3FC;
           color: #FFFFFF;
           transform: translateY(-50%) scale(1.06);
-          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.4);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.55);
         }
 
         .ref-arrow-left {
           left: 0;
+          border-left: none;
           border-top-left-radius: 0;
           border-bottom-left-radius: 0;
         }
 
         .ref-arrow-right {
           right: 0;
+          border-right: none;
           border-top-right-radius: 0;
           border-bottom-right-radius: 0;
+        }
+
+        .hero-bottom-dots {
+          position: absolute;
+          bottom: 26px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 15;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 8px 14px;
+          border-radius: 9999px;
+          background: rgba(7, 20, 38, 0.38);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.16);
         }
 
         @media (max-width: 900px) {

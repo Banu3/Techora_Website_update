@@ -30,14 +30,14 @@ export default function HomeSplitSection() {
                 style={{
                   fontFamily: 'var(--font-heading)',
                   fontSize: 'clamp(2rem, 3.4vw, 2.75rem)',
-                  lineHeight: 1.15,
+                  lineHeight: 1.18,
                   letterSpacing: '-0.02em',
                   color: 'var(--navy-900)',
                   fontWeight: 700,
                   textWrap: 'balance',
                 }}
               >
-                Governance, Precision and Discretion
+                Connecting Businesses Across India and the World
               </h2>
 
               {/* Accent Divider */}
@@ -51,18 +51,43 @@ export default function HomeSplitSection() {
                 }}
               />
 
-              {/* Paragraph from existing content */}
+              {/* Body Paragraph */}
               <p
                 style={{
                   fontSize: '1.0625rem',
                   lineHeight: 1.72,
                   color: 'var(--ink)',
-                  marginBottom: '36px',
+                  marginBottom: '26px',
                   textWrap: 'pretty',
                 }}
               >
-                Fiduciary integrity, unwavering discretion, statutory accountability, and collaborative partnership with every client organization we serve. Partner-led consultation, data-backed talent mapping, and direct integration with corporate compliance teams ensure dependable operational outcomes.
+                At Techora, we deliver recruitment solutions that connect businesses across national and international markets with exceptional talent. By combining local expertise with a global perspective, we help organizations build stronger teams, unlock leadership potential, and drive sustainable business growth.
               </p>
+
+              {/* Our Reach Highlight */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                  padding: '14px 20px',
+                  background: 'linear-gradient(90deg, #F0F9FF 0%, #F8FAFC 100%)',
+                  borderRadius: '10px',
+                  border: '1px solid #E0F2FE',
+                  borderLeft: '4px solid #0284C7',
+                  marginBottom: '36px',
+                  fontSize: '0.95rem',
+                  color: 'var(--navy-900)',
+                  fontWeight: 600,
+                  boxShadow: '0 4px 14px -4px rgba(2, 132, 199, 0.08)',
+                }}
+              >
+                <span style={{ color: '#0066cc', fontWeight: 700 }}>Our Reach:</span>
+                <span>Nationwide Recruitment</span>
+                <span style={{ color: '#94a3b8', margin: '0 4px' }}>|</span>
+                <span>International Talent Acquisition</span>
+              </div>
 
               {/* Outlined Pill Button ("Our Clients") */}
               <div>
@@ -76,7 +101,7 @@ export default function HomeSplitSection() {
             </div>
 
             {/* Right Column: Landscape Professional Image linking directly to /clients */}
-            <div>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
               <Link
                 to="/clients"
                 className="split-image-container"
@@ -84,23 +109,25 @@ export default function HomeSplitSection() {
                 style={{
                   position: 'relative',
                   width: '100%',
-                  aspectRatio: '16/11',
-                  borderRadius: '8px',
+                  maxWidth: '500px',
+                  aspectRatio: '710 / 1200',
+                  minHeight: 'clamp(460px, 66vh, 740px)',
+                  borderRadius: '16px',
                   overflow: 'hidden',
                   border: '1px solid var(--line)',
-                  boxShadow: '0 18px 40px -8px rgba(7, 20, 38, 0.15)',
+                  boxShadow: '0 24px 54px -12px rgba(7, 20, 38, 0.22)',
                   backgroundColor: 'var(--navy-900)',
                   cursor: 'pointer',
                   display: 'block',
                   textDecoration: 'none',
                 }}
               >
-                {/* User Reference Corporate Video Poster Image */}
+                {/* Global Workforce Map Poster Image */}
                 <img
-                  src="/images/clients-meeting-room-v2.webp"
-                  alt="TECHORA corporate delegation strategic partnership boardroom meeting"
-                  width="1200"
-                  height="825"
+                  src="/images/home/global-workforce-map.jpg"
+                  alt="TECHORA global corporate workforce reach across India and international markets"
+                  width="710"
+                  height="1024"
                   loading="lazy"
                   style={{
                     width: '100%',
@@ -113,14 +140,14 @@ export default function HomeSplitSection() {
                   className="split-poster-img"
                 />
 
-                {/* Interactive Blue Arrow Action Button (Matching User Uploaded Style) */}
+                {/* Interactive Blue Arrow Action Button */}
                 <div
                   className="interactive-play-btn"
                   aria-hidden="true"
                 >
                   <div className="play-ripple" />
                   <div className="play-circle-core">
-                    <ArrowRight size={28} color="#FFFFFF" strokeWidth={2.5} />
+                    <ArrowRight size={26} color="#FFFFFF" strokeWidth={2.5} />
                   </div>
                 </div>
 

@@ -10,6 +10,11 @@ export default function PageHeader({
   imageAlt = 'TECHORA Consultant Institutional Advisory Practice',
   objectPosition = 'center 35%',
   centered = false,
+  minHeight,
+  aspectRatio,
+  overlayGradient,
+  objectFit = 'cover',
+  titleShadow = false,
   children,
 }) {
   return (
@@ -19,7 +24,8 @@ export default function PageHeader({
         position: 'relative',
         width: '100%',
         maxWidth: '100%',
-        minHeight: centered ? 'clamp(320px, 42vh, 440px)' : 'clamp(420px, 58vh, 580px)',
+        minHeight: minHeight || (centered ? 'clamp(320px, 42vh, 440px)' : 'clamp(420px, 58vh, 580px)'),
+        aspectRatio: aspectRatio || undefined,
         display: 'flex',
         alignItems: 'center',
         justifyContent: centered ? 'center' : 'flex-start',
@@ -39,7 +45,7 @@ export default function PageHeader({
           left: 0,
           width: '100%',
           height: '100%',
-          objectFit: 'cover',
+          objectFit: objectFit,
           objectPosition: objectPosition,
           zIndex: 0,
         }}
@@ -54,7 +60,9 @@ export default function PageHeader({
           left: 0,
           width: '100%',
           height: '100%',
-          background: centered
+          background: overlayGradient !== undefined
+            ? overlayGradient
+            : centered
             ? 'linear-gradient(90deg, rgba(7, 20, 38, 0.5) 0%, rgba(7, 30, 58, 0.82) 40%, rgba(7, 20, 38, 0.92) 100%)'
             : undefined,
           zIndex: 1,
@@ -111,6 +119,9 @@ export default function PageHeader({
               letterSpacing: '-0.015em',
               marginBottom: centered ? '14px' : '16px',
               textWrap: 'balance',
+              textShadow: titleShadow
+                ? '0 2px 14px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95)'
+                : undefined,
             }}
           >
             {title}
@@ -122,9 +133,10 @@ export default function PageHeader({
               style={{
                 marginBottom: centered ? '20px' : '18px',
                 order: centered ? 2 : -1,
-                opacity: 0.92,
+                opacity: 0.95,
                 display: 'flex',
                 justifyContent: centered ? 'center' : 'flex-start',
+                filter: titleShadow ? 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85))' : undefined,
               }}
             >
               <Breadcrumbs items={breadcrumbs} isLight />

@@ -18,10 +18,13 @@ import {
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { legacyContent } from '../data/legacy';
+import { features } from '../config/features';
 
 export default function OurLegacy({ onOpenConsultModal }) {
+  const isLocked = !features.legacyEnabled;
+
   useEffect(() => {
-    document.title = legacyContent.seo.title;
+    document.title = isLocked ? 'Our Legacy | Locked | TECHORA Consultant' : legacyContent.seo.title;
 
     // Inject BreadcrumbList JSON-LD
     const jsonLdId = 'legacy-breadcrumbs-schema';
@@ -41,7 +44,141 @@ export default function OurLegacy({ onOpenConsultModal }) {
       });
       document.head.appendChild(script);
     }
-  }, []);
+  }, [isLocked]);
+
+  if (isLocked) {
+    return (
+      <div className="page-legacy-locked" style={{ backgroundColor: 'var(--white)' }}>
+        <header
+          className="hero-full-bleed"
+          style={{
+            position: 'relative',
+            width: '100%',
+            minHeight: 'clamp(460px, 60vh, 620px)',
+            display: 'flex',
+            alignItems: 'center',
+            overflow: 'hidden',
+            backgroundColor: 'var(--navy-950)',
+          }}
+          aria-label="Our Legacy Header"
+        >
+          <img
+            src="/images/home-hero-1.webp"
+            alt="TECHORA Legacy and Heritage"
+            width="1920"
+            height="1080"
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center 40%',
+              zIndex: 0,
+              filter: 'contrast(1.02) brightness(0.6)',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(90deg, rgba(7, 20, 38, 0.95) 0%, rgba(7, 20, 38, 0.75) 55%, rgba(7, 20, 38, 0.4) 100%)',
+              zIndex: 1,
+            }}
+          />
+          <div className="container" style={{ position: 'relative', zIndex: 2, padding: '80px 32px' }}>
+            <div style={{ maxWidth: '680px' }}>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '4px 12px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  borderRadius: '4px',
+                  marginBottom: '18px',
+                }}
+              >
+                <Lock size={13} color="var(--sky-500)" />
+                <span
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.12em',
+                    color: 'var(--sky-500)',
+                  }}
+                >
+                  Our Legacy • Locked
+                </span>
+              </div>
+              <h1
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: 'var(--fs-page-title)',
+                  fontWeight: 700,
+                  color: 'var(--white)',
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.01em',
+                  marginBottom: '18px',
+                }}
+              >
+                Our Legacy &amp; Heritage
+              </h1>
+              <p
+                style={{
+                  fontSize: '1.0625rem',
+                  lineHeight: 1.68,
+                  color: 'rgba(255, 255, 255, 0.90)',
+                  marginBottom: '32px',
+                  maxWidth: '62ch',
+                }}
+              >
+                This section is currently locked and being prepared. Contact TECHORA to learn more about our foundational heritage, standards, and institutional milestones.
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>
+                <Link
+                  to="/profile/about-us"
+                  className="btn-navy"
+                  style={{
+                    backgroundColor: 'var(--sky-500)',
+                    borderColor: 'var(--sky-500)',
+                    color: 'var(--navy-950)',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '12px 24px',
+                    borderRadius: '6px',
+                  }}
+                >
+                  Explore About Us <ArrowRight size={16} />
+                </Link>
+                <Link
+                  to="/partner-with-us"
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '0.9375rem',
+                    fontWeight: 600,
+                    color: 'var(--white)',
+                    textDecoration: 'none',
+                    borderBottom: '1px solid var(--sky-500)',
+                    paddingBottom: '2px',
+                  }}
+                >
+                  Partner With Us
+                </Link>
+              </div>
+            </div>
+          </div>
+        </header>
+      </div>
+    );
+  }
 
   const principleIcons = [ShieldCheck, Lock, FileCheck2, Users];
   const architectureIcons = [Lock, ShieldCheck, Users, BarChart3];

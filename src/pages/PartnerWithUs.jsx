@@ -209,7 +209,7 @@ export default function PartnerWithUs({ onOpenConsultModal }) {
         >
           <img
             src="/images/partner-handshake-topdown.webp"
-            alt="Top-down business handshake over corporate consulting documentation and laptop"
+            alt="Corporate executives shaking hands across an advisory boardroom table"
             width="2400"
             height="1350"
             fetchPriority="high"
@@ -217,7 +217,7 @@ export default function PartnerWithUs({ onOpenConsultModal }) {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: 'center',
+              objectPosition: 'center 18%',
             }}
           />
         </div>
@@ -230,20 +230,53 @@ export default function PartnerWithUs({ onOpenConsultModal }) {
             left: 0,
             width: '100%',
             height: '100%',
-            background: 'linear-gradient(90deg, rgba(7, 20, 38, 0.94) 0%, rgba(7, 20, 38, 0.78) 50%, rgba(7, 20, 38, 0.35) 85%)',
+            background: 'linear-gradient(90deg, rgba(7, 20, 38, 0.90) 0%, rgba(7, 20, 38, 0.65) 48%, rgba(7, 20, 38, 0.18) 88%)',
             zIndex: 2,
           }}
         />
 
         <div className="container" style={{ position: 'relative', zIndex: 3, paddingTop: '64px', paddingBottom: '64px' }}>
-          <div style={{ maxWidth: '680px' }}>
-            <SectionHeading
-              variant="on-dark"
-              label="Corporate Engagement"
-              title="Partner With TECHORA Consultant"
-              italicWord="Consultant"
-              subtitle="Initiate a direct consultation for executive search, statutory payroll support, or strategic organizational advisory."
+          <div style={{ maxWidth: '720px' }}>
+            <div
+              style={{
+                width: '56px',
+                height: '4px',
+                borderRadius: '99px',
+                background: 'linear-gradient(90deg, #38BDF8 0%, #0284C7 100%)',
+                marginBottom: '18px',
+                boxShadow: '0 2px 12px rgba(56, 189, 248, 0.45)',
+              }}
             />
+            <h1
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: 'clamp(2.2rem, 4vw, 3.4rem)',
+                fontWeight: 800,
+                color: '#FFFFFF',
+                lineHeight: 1.14,
+                letterSpacing: '-0.025em',
+                margin: '0 0 18px 0',
+                textShadow: '0 4px 24px rgba(0, 0, 0, 0.5)',
+                textWrap: 'balance',
+              }}
+            >
+              Empowering Businesses with the{' '}
+              <span style={{ color: '#38BDF8' }}>Right Talent.</span>
+            </h1>
+            <p
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 'clamp(1.02rem, 1.35vw, 1.18rem)',
+                lineHeight: 1.7,
+                color: 'rgba(241, 245, 249, 0.92)',
+                maxWidth: '58ch',
+                margin: 0,
+                textShadow: '0 2px 16px rgba(0, 0, 0, 0.6)',
+                textWrap: 'pretty',
+              }}
+            >
+              The leader you hire today determines the organisation you become tomorrow. Let&apos;s make sure you get it right.
+            </p>
           </div>
         </div>
       </section>
@@ -345,10 +378,11 @@ export default function PartnerWithUs({ onOpenConsultModal }) {
               <div
                 style={{
                   backgroundColor: 'var(--white)',
-                  border: '1px solid var(--line)',
-                  borderRadius: '6px',
-                  padding: '40px',
-                  boxShadow: '0 8px 28px rgba(7, 20, 38, 0.04)',
+                  border: '1px solid #E2E8F0',
+                  borderTop: '4px solid #0284C7',
+                  borderRadius: '14px',
+                  padding: '44px',
+                  boxShadow: '0 16px 38px -10px rgba(7, 20, 38, 0.08)',
                 }}
               >
                 <form onSubmit={handleSubmit} noValidate>
@@ -404,7 +438,7 @@ export default function PartnerWithUs({ onOpenConsultModal }) {
                           type="text"
                           value={formData.full_name}
                           onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                          placeholder="e.g. Arun Kumar"
+                          placeholder="e.g. Kishore"
                           className="partner-input-52"
                         />
                         {formErrors.full_name && <div className="field-error">{formErrors.full_name}</div>}
@@ -961,9 +995,10 @@ export default function PartnerWithUs({ onOpenConsultModal }) {
           font-family: var(--font-body);
           color: var(--navy-900);
           background-color: var(--white);
-          border: 1px solid var(--line);
-          border-radius: 6px;
+          border: 1px solid #CBD5E1;
+          border-radius: 8px;
           outline: none;
+          box-shadow: 0 1px 2px rgba(7, 20, 38, 0.03);
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .partner-input-52:focus {
@@ -978,10 +1013,11 @@ export default function PartnerWithUs({ onOpenConsultModal }) {
           font-family: var(--font-body);
           color: var(--navy-900);
           background-color: var(--white);
-          border: 1px solid var(--line);
-          border-radius: 6px;
+          border: 1px solid #CBD5E1;
+          border-radius: 8px;
           outline: none;
           resize: vertical;
+          box-shadow: 0 1px 2px rgba(7, 20, 38, 0.03);
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .partner-textarea-160:focus {

@@ -42,99 +42,96 @@ export default function AboutUs({ onOpenConsultModal }) {
       <PageHeader
         breadcrumbs={[{ label: 'About Us' }]}
         title="About Us"
-        imageSrc="/images/hero-2-conversation.webp"
-        imageAlt="TECHORA corporate consulting team in strategic session"
-        objectPosition="left 25%"
+        imageSrc="/images/about-mountain-clean.jpg"
+        imageAlt="TECHORA Consultant - Corporate Leadership Summit"
+        objectPosition="center 40%"
         centered={true}
+        minHeight="clamp(420px, 50vw, 640px)"
+        overlayGradient="linear-gradient(180deg, rgba(7, 20, 38, 0.38) 0%, rgba(7, 20, 38, 0.14) 45%, rgba(7, 20, 38, 0.40) 100%)"
+        titleShadow={true}
       />
 
       {/* =========================================================================
-          01 WHO WE ARE & WHAT WE DO (Matching Reference Image 1)
+          01 ABOUT TECHORA (Lloyds-Style Centered Editorial Layout)
           ========================================================================= */}
-      <section style={{ backgroundColor: 'var(--white)', padding: '96px 0', borderBottom: '1px solid var(--line)' }}>
-        <div className="container">
-          {/* Subtle Italic Serif Eyebrow */}
-          <p
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontStyle: 'italic',
-              fontSize: '1.2rem',
-              color: '#8b9bb4',
-              marginBottom: '10px',
-              fontWeight: 500,
-              letterSpacing: '0.01em',
-            }}
-          >
-            {t('about.hero.eyebrow', 'About TECHORA Consultant')}
-          </p>
+      <section style={{ backgroundColor: 'var(--white)', padding: '100px 0 96px', borderBottom: '1px solid var(--line)' }}>
+        <div className="container" style={{ textAlign: 'center' }}>
 
-          {/* Main Headline: "Who we are & What we do" with Accent Underscore */}
-          <h2
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(2.1rem, 3.5vw, 2.85rem)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.02em',
-              color: 'var(--navy-900)',
-              fontWeight: 800,
-              marginBottom: '38px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <span>Who we are &amp; What we do</span>
-            <span
+          {/* Centered Main Headline matching Image 1 */}
+          <div style={{ maxWidth: '960px', margin: '0 auto 30px', textAlign: 'center' }}>
+            <h2
               style={{
-                display: 'inline-block',
-                width: '44px',
-                height: '4px',
-                backgroundColor: 'var(--sky-500)',
-                borderRadius: '2px',
+                fontFamily: 'var(--font-heading)',
+                fontSize: 'clamp(2.2rem, 3.8vw, 3.1rem)',
+                lineHeight: 1.22,
+                letterSpacing: '-0.02em',
+                color: 'var(--navy-900)',
+                fontWeight: 700,
+                margin: 0,
               }}
-              aria-hidden="true"
-            />
-          </h2>
+            >
+              About Techora
+            </h2>
+          </div>
 
-          {/* Two-Column Text Layout */}
+          {/* Centered Editorial Paragraph matching Image 1 */}
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '48px',
-              alignItems: 'start',
+              maxWidth: '1020px',
+              margin: '0 auto',
+              textAlign: 'center',
             }}
-            className="about-two-col-grid"
           >
-            <div>
-              <p
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.76,
-                  color: 'var(--ink)',
-                  margin: 0,
-                  textWrap: 'pretty',
-                }}
-              >
-                TECHORA Consultant is an executive talent acquisition and corporate advisory enterprise established in 2026 by recruitment leaders in industry who come with rich experience in corporate recruitment and statutory governance. We provide cutting-edge talent intelligence and bespoke consulting to varied enterprise clients across regulated industries.
-              </p>
-            </div>
+            <p
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 'clamp(1.08rem, 1.25vw, 1.2rem)',
+                lineHeight: 1.85,
+                color: '#1e293b',
+                fontWeight: 400,
+                margin: '0 auto',
+                maxWidth: '980px',
+                textAlign: 'center',
+              }}
+            >
+              TECHORA Consultants is a recruitment and payroll solutions company established in 2026 by recruitment professionals with extensive experience in corporate hiring and workforce management. At Techora, we believe recruitment is more than filling a position — it is about identifying the right individuals who bring expertise, demonstrate leadership qualities, take ownership, and contribute to an organization&apos;s growth. Alongside our recruitment services, we provide reliable payroll solutions that help businesses manage employee compensation efficiently, connecting organizations with the right talent, building stronger teams, and supporting sustainable business growth.
+            </p>
 
-            <div>
-              <p
+            {/* Lloyds-Style Rounded Outline Action Button */}
+            <div style={{ marginTop: '38px', display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
+              <Link
+                to="/careers"
                 style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.76,
-                  color: 'var(--ink)',
-                  margin: 0,
-                  textWrap: 'pretty',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '13px 34px',
+                  borderRadius: '8px',
+                  border: '2px solid var(--sky-600)',
+                  backgroundColor: 'transparent',
+                  color: 'var(--sky-600)',
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.05rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  letterSpacing: '0.01em',
+                  transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--sky-600)';
+                  e.currentTarget.style.color = '#FFFFFF';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 8px 20px rgba(15, 127, 196, 0.22)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = 'var(--sky-600)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}
               >
-                We are committed to building organizations with professional talent who can help our clients compete and lead in global markets. We provide dependable solutions for the human resource needs of our clients through long-term client relationships built on experience, insight, and fiduciary teamwork. We have a multifaceted team of consultants who are highly experienced and specialize in the verticals they serve.
-              </p>
+                Search and apply for jobs
+              </Link>
             </div>
           </div>
         </div>
@@ -146,18 +143,6 @@ export default function AboutUs({ onOpenConsultModal }) {
       <section style={{ backgroundColor: 'var(--mist-50)', padding: '88px 0', borderBottom: '1px solid var(--line)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 48px' }}>
-            <p
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontStyle: 'italic',
-                fontSize: '1.15rem',
-                color: '#8b9bb4',
-                marginBottom: '8px',
-                fontWeight: 500,
-              }}
-            >
-              Guiding Purpose &amp; Institutional Direction
-            </p>
             <h2
               style={{
                 fontFamily: 'var(--font-heading)',
@@ -182,468 +167,341 @@ export default function AboutUs({ onOpenConsultModal }) {
             }}
             className="mission-vision-grid"
           >
-            {/* Our Mission Card */}
+            {/* Our Mission Card — Matching Image 2 Lloyds Style */}
             <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '8px',
-                padding: '40px 36px',
+                padding: '48px 40px',
                 border: '1px solid var(--line)',
-                borderTop: '4px solid #ea580c',
-                boxShadow: '0 8px 24px rgba(7, 20, 38, 0.05)',
+                boxShadow: '0 4px 20px rgba(7, 20, 38, 0.04)',
                 display: 'flex',
                 flexDirection: 'column',
+                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
               }}
               className="mission-card"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
-                <div
-                  style={{
-                    width: '48px',
-                    height: '48px',
-                    borderRadius: '8px',
-                    backgroundColor: 'rgba(234, 88, 12, 0.1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Target size={24} color="#ea580c" />
-                </div>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.4rem',
-                    fontWeight: 800,
-                    color: 'var(--navy-900)',
-                    margin: 0,
-                  }}
-                >
-                  Our Mission
-                </h3>
-              </div>
-
-              <p
+              <h3
                 style={{
                   fontFamily: 'var(--font-heading)',
-                  fontSize: '1.15rem',
-                  lineHeight: 1.6,
+                  fontSize: 'clamp(1.55rem, 2.2vw, 1.8rem)',
+                  fontWeight: 700,
                   color: 'var(--navy-900)',
-                  fontWeight: 600,
-                  marginBottom: '16px',
+                  marginBottom: '20px',
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1.25,
                 }}
               >
-                To empower organizations to scale with confidence by placing transformational executive leaders and establishing airtight statutory payroll governance.
-              </p>
+                Our Mission
+              </h3>
 
               <p
                 style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.98rem',
-                  lineHeight: 1.7,
-                  color: 'var(--ink)',
+                  fontSize: 'clamp(1.05rem, 1.2vw, 1.125rem)',
+                  lineHeight: 1.8,
+                  color: '#2c3e50',
+                  fontWeight: 400,
                   margin: 0,
+                  textAlign: 'left',
+                  textWrap: 'pretty',
                 }}
               >
-                We exist to eliminate the talent shortages and regulatory liabilities that impede strategic corporate expansion, delivering fiduciary integrity in every client mandate.
+                To connect businesses with the right talent by identifying individuals who bring expertise, leadership potential, and a commitment to growth. Through strategic recruitment and reliable payroll solutions, we empower organizations to build stronger teams, streamline workforce operations, and achieve sustainable success.
               </p>
             </div>
 
-            {/* Our Vision Card */}
+            {/* Our Vision Card — Matching Image 2 Lloyds Style */}
             <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '8px',
-                padding: '40px 36px',
+                padding: '48px 40px',
                 border: '1px solid var(--line)',
-                borderTop: '4px solid var(--sky-500)',
-                boxShadow: '0 8px 24px rgba(7, 20, 38, 0.05)',
+                boxShadow: '0 4px 20px rgba(7, 20, 38, 0.04)',
                 display: 'flex',
                 flexDirection: 'column',
+                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
               }}
               className="vision-card"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
-                <div
-                  style={{
-                    width: '48px',
-                    height: '48px',
-                    borderRadius: '8px',
-                    backgroundColor: 'rgba(14, 165, 233, 0.12)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Compass size={24} color="var(--sky-600)" />
-                </div>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.4rem',
-                    fontWeight: 800,
-                    color: 'var(--navy-900)',
-                    margin: 0,
-                  }}
-                >
-                  Our Vision
-                </h3>
-              </div>
-
-              <p
+              <h3
                 style={{
                   fontFamily: 'var(--font-heading)',
-                  fontSize: '1.15rem',
-                  lineHeight: 1.6,
+                  fontSize: 'clamp(1.55rem, 2.2vw, 1.8rem)',
+                  fontWeight: 700,
                   color: 'var(--navy-900)',
-                  fontWeight: 600,
-                  marginBottom: '16px',
-                }}
-              >
-                To be the most trusted corporate workforce consultancy, renowned for discretion, institutional standards, and enduring client partnerships.
-              </p>
-
-              <p
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '0.98rem',
-                  lineHeight: 1.7,
-                  color: 'var(--ink)',
-                  margin: 0,
-                }}
-              >
-                Setting the benchmark for how executive talent acquisition and statutory compliance operate as unified, value-driving engines for national and global enterprises.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          03 WE WORK ALONGSIDE NATIONAL & INTERNATIONAL FIRMS (Matching Reference Image 2)
-          ========================================================================= */}
-      <section style={{ backgroundColor: 'var(--white)', padding: '96px 0', borderBottom: '1px solid var(--line)' }}>
-        <div className="container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '64px',
-              alignItems: 'center',
-            }}
-            className="about-alongside-grid"
-          >
-            {/* Left Content Column */}
-            <div>
-              <p
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontStyle: 'italic',
-                  fontSize: '1.2rem',
-                  color: '#8b9bb4',
-                  marginBottom: '10px',
-                  fontWeight: 500,
-                  letterSpacing: '0.01em',
-                }}
-              >
-                What we do
-              </p>
-
-              <h2
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: 'clamp(2rem, 3.2vw, 2.7rem)',
-                  lineHeight: 1.2,
-                  letterSpacing: '-0.02em',
-                  color: 'var(--navy-900)',
-                  fontWeight: 800,
                   marginBottom: '20px',
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1.25,
                 }}
               >
-                We work alongside national and international firms
-              </h2>
-
-              <div
-                style={{
-                  width: '44px',
-                  height: '4px',
-                  backgroundColor: '#ea580c',
-                  borderRadius: '2px',
-                  marginBottom: '28px',
-                }}
-                aria-hidden="true"
-              />
+                Our Vision
+              </h3>
 
               <p
                 style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.76,
-                  color: 'var(--ink)',
-                  marginBottom: '36px',
+                  fontSize: 'clamp(1.05rem, 1.2vw, 1.125rem)',
+                  lineHeight: 1.8,
+                  color: '#2c3e50',
+                  fontWeight: 400,
+                  margin: 0,
+                  textAlign: 'left',
                   textWrap: 'pretty',
                 }}
               >
-                Our ability to attract the best talent has enabled us to achieve dependable operational heights, defining our stature today. Equipped with industry-validated evaluation techniques and rigorous market intelligence, we deliver disciplined quality assurance in our commitment to our clients. Our core practice leaders strictly honor the discipline of monitoring the evolving governance needs of clients, ensuring enduring enterprise advancement in dynamic operating environments.
+                To become a trusted recruitment and payroll partner, recognized for connecting businesses with quality professionals who demonstrate leadership potential, drive organizational growth, and shape the future of business. We aspire to help organizations build exceptional teams and achieve lasting success through the power of the right talent.
               </p>
-
-              <div>
-                <button
-                  type="button"
-                  onClick={onOpenConsultModal}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    padding: '12px 34px',
-                    borderRadius: '9999px',
-                    border: '2px solid #ea580c',
-                    backgroundColor: 'transparent',
-                    color: '#ea580c',
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.9375rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    transition: 'all 0.25s ease',
-                  }}
-                  className="btn-request-consult-orange"
-                >
-                  Request Consultation
-                </button>
-              </div>
-            </div>
-
-            {/* Right Image Column: Clickable link to /partner-with-us matching Reference Image 1 */}
-            <div>
-              <Link
-                to="/partner-with-us"
-                className="about-alongside-card"
-                aria-label="Navigate to TECHORA Institutional Partnerships page"
-                style={{
-                  display: 'block',
-                  position: 'relative',
-                  width: '100%',
-                  aspectRatio: '16/11',
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                  border: '1px solid var(--line)',
-                  boxShadow: '0 16px 36px -6px rgba(7, 20, 38, 0.14)',
-                  backgroundColor: 'var(--navy-900)',
-                  textDecoration: 'none',
-                  cursor: 'pointer',
-                }}
-              >
-                <img
-                  src="/images/about-work-alongside.webp"
-                  alt="TECHORA executive leadership and enterprise client consultation meeting"
-                  width="1200"
-                  height="825"
-                  loading="lazy"
-                  className="alongside-img"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    display: 'block',
-                    transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease',
-                  }}
-                />
-                {/* Central Play / Explore Overlay Icon */}
-                <div
-                  className="alongside-overlay"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    backgroundColor: 'rgba(7, 20, 38, 0.15)',
-                    transition: 'background-color 0.25s ease',
-                  }}
-                >
-                  <div
-                    className="alongside-play-btn"
-                    style={{
-                      width: '68px',
-                      height: '68px',
-                      borderRadius: '50%',
-                      border: '2px solid rgba(255, 255, 255, 0.92)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      backgroundColor: 'rgba(7, 20, 38, 0.4)',
-                      backdropFilter: 'blur(4px)',
-                      WebkitBackdropFilter: 'blur(4px)',
-                      transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease',
-                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
-                    }}
-                  >
-                    <svg
-                      width="26"
-                      height="26"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={{ color: '#FFFFFF', marginLeft: '3px' }}
-                    >
-                      <polygon points="6 3 20 12 6 21 6 3" fill="rgba(255, 255, 255, 0.95)" stroke="none" />
-                    </svg>
-                  </div>
-                </div>
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          04 GROUP DIVISIONS & STRATEGIC SYNERGIES (Matching Reference Image 3)
+          03 OUR VALUES (Matching Lloyds Reference Image 1 & 3)
           ========================================================================= */}
-      <section style={{ backgroundColor: 'var(--mist-50)', padding: '96px 0', borderBottom: '1px solid var(--line)' }}>
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '100px 0 96px',
+          borderBottom: '1px solid var(--line)',
+        }}
+        className="our-values-section"
+      >
         <div className="container">
+          {/* Section Headline matching Image 1 & 3 */}
+          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: 'clamp(2.2rem, 3.8vw, 3rem)',
+                lineHeight: 1.2,
+                letterSpacing: '-0.02em',
+                color: 'var(--navy-900)',
+                fontWeight: 700,
+                margin: 0,
+              }}
+            >
+              Our values
+            </h2>
+          </div>
+
+          {/* 5-Column Values Grid matching Image 1 & 3 */}
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '64px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '40px 24px',
               alignItems: 'start',
+              textAlign: 'center',
             }}
-            className="about-group-grid"
+            className="our-values-grid"
           >
-            {/* Left Column: Shared Vision Statement + Practice Badges */}
-            <div>
+            {/* 1. People-First */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <div style={{ width: '84px', height: '84px', marginBottom: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <img
+                  src="/images/values/heart.png"
+                  alt="People-First value icon"
+                  width="84"
+                  height="84"
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.45rem',
+                  fontWeight: 700,
+                  color: '#006a4e',
+                  marginBottom: '12px',
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                People-First
+              </h3>
               <p
                 style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.76,
-                  color: 'var(--ink)',
-                  marginBottom: '36px',
-                  textWrap: 'pretty',
+                  fontSize: '1.02rem',
+                  lineHeight: 1.55,
+                  color: '#334155',
+                  margin: 0,
+                  maxWidth: '240px',
+                  textAlign: 'center',
                 }}
               >
-                Our group consists of specialized corporate advisory services, statutory compliance audit, and executive search practices operating under a shared vision and fiduciary leadership. These specialized practices are interconnected through common ownership and executive governance, allowing us to leverage synergies and resources across our operations. This strategic alignment enables us to provide cohesive services and solutions while maintaining distinct focus and identities for each specialized division.
+                We put <strong style={{ color: '#0F172A', fontWeight: 700 }}>people first</strong> and connect businesses with quality talent.
               </p>
-
-              {/* Division Logo / Emblem Badges */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '12px 20px',
-                    backgroundColor: 'var(--navy-950)',
-                    color: '#FFFFFF',
-                    borderRadius: '6px',
-                    fontFamily: 'var(--font-heading)',
-                    fontWeight: 800,
-                    fontSize: '0.875rem',
-                    letterSpacing: '0.04em',
-                  }}
-                >
-                  <Briefcase size={20} color="var(--sky-500)" />
-                  <span>TECHORA <span style={{ color: 'var(--sky-500)' }}>SEARCH</span></span>
-                </div>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '12px 20px',
-                    backgroundColor: 'var(--navy-900)',
-                    color: '#FFFFFF',
-                    borderRadius: '6px',
-                    fontFamily: 'var(--font-heading)',
-                    fontWeight: 800,
-                    fontSize: '0.875rem',
-                    letterSpacing: '0.04em',
-                    border: '1px solid var(--line-dark)',
-                  }}
-                >
-                  <Building2 size={20} color="#ea580c" />
-                  <span>TECHORA <span style={{ color: '#ea580c' }}>GOVERNANCE</span></span>
-                </div>
-              </div>
             </div>
 
-            {/* Right Column: Division Profiles (Matching Reference Image 3) */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-              {/* Division 1 */}
-              <div>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.125rem',
-                    fontWeight: 700,
-                    color: '#ea580c',
-                    marginBottom: '8px',
-                  }}
-                >
-                  TECHORA Executive Search — Founded in 2026
-                </h3>
-                <p
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.98rem',
-                    lineHeight: 1.7,
-                    color: 'var(--ink)',
-                    margin: 0,
-                    textWrap: 'pretty',
-                  }}
-                >
-                  Backed by a team of seasoned experts in executive leadership and corporate talent mapping, TECHORA Executive Search drives organizational transformation across Banking, Financial Services, Enterprise Technology, and Cloud Infrastructure. Headquartered in India, our mission is to empower national and multinational enterprises with dependable leadership capabilities and strategic human capital advisory.
-                </p>
+            {/* 2. Bold */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <div style={{ width: '84px', height: '84px', marginBottom: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <img
+                  src="/images/values/bold.jpg"
+                  alt="Bold value icon"
+                  width="84"
+                  height="84"
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 6px 16px rgba(0,0,0,0.06))' }}
+                  loading="lazy"
+                />
               </div>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.45rem',
+                  fontWeight: 700,
+                  color: '#006a4e',
+                  marginBottom: '12px',
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                Bold
+              </h3>
+              <p
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '1.02rem',
+                  lineHeight: 1.55,
+                  color: '#334155',
+                  margin: 0,
+                  maxWidth: '240px',
+                  textAlign: 'center',
+                }}
+              >
+                We recognize <strong style={{ color: '#0F172A', fontWeight: 700 }}>leadership potential</strong> and drive business growth.
+              </p>
+            </div>
 
-              {/* Division 2 */}
-              <div>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.125rem',
-                    fontWeight: 700,
-                    color: 'var(--sky-600)',
-                    marginBottom: '8px',
-                  }}
-                >
-                  TECHORA Statutory &amp; Payroll Solutions — Founded in 2026
-                </h3>
-                <p
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.98rem',
-                    lineHeight: 1.7,
-                    color: 'var(--ink)',
-                    margin: 0,
-                    textWrap: 'pretty',
-                  }}
-                >
-                  Enterprise Statutory &amp; Workforce Advisory dealing with institutional payroll administration, multi-jurisdictional tax compliance, and regulatory governance. We ensure complete audit transparency, internal statutory controls, and customized workforce compliance frameworks tailored strictly to enterprise client requirements.
-                </p>
+            {/* 3. Inclusive */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <div style={{ width: '84px', height: '84px', marginBottom: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <img
+                  src="/images/values/inclusive.jpg"
+                  alt="Inclusive value icon"
+                  width="84"
+                  height="84"
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 6px 16px rgba(0,0,0,0.06))' }}
+                  loading="lazy"
+                />
               </div>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.45rem',
+                  fontWeight: 700,
+                  color: '#006a4e',
+                  marginBottom: '12px',
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                Inclusive
+              </h3>
+              <p
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '1.02rem',
+                  lineHeight: 1.55,
+                  color: '#334155',
+                  margin: 0,
+                  maxWidth: '240px',
+                  textAlign: 'center',
+                }}
+              >
+                We value <strong style={{ color: '#0F172A', fontWeight: 700 }}>diverse perspectives</strong> and equal opportunities.
+              </p>
+            </div>
+
+            {/* 4. Excellence */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <div style={{ width: '84px', height: '84px', marginBottom: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <img
+                  src="/images/values/excellence.png"
+                  alt="Excellence value icon"
+                  width="84"
+                  height="84"
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.45rem',
+                  fontWeight: 700,
+                  color: '#006a4e',
+                  marginBottom: '12px',
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                Excellence
+              </h3>
+              <p
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '1.02rem',
+                  lineHeight: 1.55,
+                  color: '#334155',
+                  margin: 0,
+                  maxWidth: '240px',
+                  textAlign: 'center',
+                }}
+              >
+                We deliver <strong style={{ color: '#0F172A', fontWeight: 700 }}>quality recruitment</strong> and reliable payroll solutions.
+              </p>
+            </div>
+
+            {/* 5. Trust */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <div style={{ width: '84px', height: '84px', marginBottom: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <img
+                  src="/images/values/trust.jpg"
+                  alt="Trust value icon"
+                  width="84"
+                  height="84"
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 6px 16px rgba(0,0,0,0.06))' }}
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.45rem',
+                  fontWeight: 700,
+                  color: '#006a4e',
+                  marginBottom: '12px',
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                Trust
+              </h3>
+              <p
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '1.02rem',
+                  lineHeight: 1.55,
+                  color: '#334155',
+                  margin: 0,
+                  maxWidth: '240px',
+                  textAlign: 'center',
+                }}
+              >
+                We build <strong style={{ color: '#0F172A', fontWeight: 700 }}>trust</strong> through honesty, transparency, and reliable service.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          05 CORE INSTITUTIONAL VALUES
+          04 CORE INSTITUTIONAL VALUES
           ========================================================================= */}
       <section style={{ backgroundColor: 'var(--white)', padding: '96px 0', borderBottom: '1px solid var(--line)' }}>
         <div className="container">
           <div style={{ maxWidth: '820px', marginBottom: '56px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
-              <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--sky-500)' }}>
-                05 &mdash;
-              </span>
-              <span className="eyebrow-label">{aboutContent.values.label}</span>
-            </div>
             <h2
               style={{
                 fontFamily: 'var(--font-heading)',

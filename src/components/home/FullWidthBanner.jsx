@@ -84,10 +84,10 @@ export default function FullWidthBanner({ onOpenConsultModal }) {
                 textWrap: 'balance',
               }}
             >
-              Let's Build a Stronger Business Partnership
+              Let’s Build a Stronger Business Together
             </h2>
 
-            {/* Short line from existing content */}
+            {/* Short line from user content */}
             <p
               style={{
                 fontSize: '1.0625rem',
@@ -97,16 +97,16 @@ export default function FullWidthBanner({ onOpenConsultModal }) {
                 textWrap: 'pretty',
               }}
             >
-              Whether you require executive search, comprehensive statutory payroll support, or strategic workforce consulting, TECHORA Consultant provides dedicated partner-level attention.
+              Partner with Techora to unlock your organization’s potential through strategic recruitment and reliable payroll solutions. Let’s create lasting value, strengthen your workforce, and support your business growth.
             </p>
 
-            {/* Accent Filled Pill Button ("Contact Us") */}
-            <div>
+            {/* Accent Filled Pill Button - Centered */}
+            <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
               <Link
                 to="/partner-with-us"
                 className="btn-pill-accent"
               >
-                Contact Us <ArrowRight size={16} />
+                Connect with us <ArrowRight size={16} />
               </Link>
             </div>
           </ScrollReveal>

@@ -105,7 +105,7 @@ export default function IndustryEnquiryForm({
       }}
       aria-label="Industry Sector Consultation Enquiry"
     >
-      <div className="container" style={{ maxWidth: '1000px' }}>
+      <div className="container">
         <div
           style={{
             display: 'grid',
@@ -171,10 +171,11 @@ export default function IndustryEnquiryForm({
           <div
             style={{
               backgroundColor: 'var(--white)',
-              padding: 'clamp(28px, 4vw, 40px)',
-              borderRadius: '2px',
-              border: '1px solid var(--line)',
-              boxShadow: '0 12px 36px rgba(0,0,0,0.2)',
+              padding: 'clamp(28px, 4vw, 44px)',
+              borderRadius: '14px',
+              border: '1px solid #E2E8F0',
+              borderTop: '4px solid #0284C7',
+              boxShadow: '0 24px 50px -12px rgba(0, 0, 0, 0.35)',
             }}
           >
             <div
@@ -239,13 +240,13 @@ export default function IndustryEnquiryForm({
                   value={formData.industry}
                   onChange={handleChange('industry')}
                   style={{
-                    padding: '10px 12px',
+                    padding: '12px 14px',
                     fontFamily: 'var(--font-body)',
-                    fontSize: '0.9rem',
+                    fontSize: '0.9375rem',
                     color: 'var(--navy-900)',
                     backgroundColor: 'var(--white)',
-                    border: '1px solid var(--line)',
-                    borderRadius: '2px',
+                    border: '1px solid #CBD5E1',
+                    borderRadius: '8px',
                     outline: 'none',
                   }}
                 >

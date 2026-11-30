@@ -18,66 +18,86 @@ import {
   Briefcase,
   ShieldCheck,
   Zap,
+  Target,
+  TrendingUp,
+  Handshake,
+  Search,
 } from 'lucide-react';
 import ServiceIcon from '../components/ServiceIcon';
 import EnquiryModal from '../components/EnquiryModal';
+
+const RECRUITMENT_IMAGES = {
+  'permanent-recruitment': '/images/services/srv-permanent-recruitment.webp',
+  'temp-contract-staffing': '/images/services/srv-temp-staffing.webp',
+  'leadership-hiring': '/images/services/srv-leadership-hiring.webp',
+  'niche-talent-acquisition': '/images/services/srv-niche-talent.webp',
+  'lateral-hiring': '/images/services/srv-lateral-hiring.webp',
+  'recruitment-process-outsourcing': '/images/services/srv-rpo.webp',
+};
+
+const PAYROLL_IMAGES = {
+  'payroll-processing': '/images/services/srv-payroll-processing.webp',
+  'salary-disbursement': '/images/services/srv-salary-disbursement.webp',
+  'attendance-leave': '/images/services/srv-attendance-leave.webp',
+  'pf-esi-support': '/images/services/srv-pf-esi-support.webp',
+  'payroll-reports': '/images/services/srv-payroll-reports.webp',
+  'full-final-settlement': '/images/services/srv-full-final-settlement.webp',
+};
 
 const DEFAULT_RECRUITMENT = [
   {
     id: 'permanent-recruitment',
     line: 'RECRUITMENT',
     title: 'Permanent Recruitment',
-    description: 'Full-cycle hiring of permanent talent across levels and functions.',
+    description: 'Hiring qualified professionals for long-term positions.',
     icon: 'UserCheck',
+    image: '/images/services/srv-permanent-recruitment.webp',
     order_index: 1,
   },
   {
     id: 'temp-contract-staffing',
     line: 'RECRUITMENT',
     title: 'Temporary & Contract Staffing',
-    description: 'Flexible workforce solutions for project-based and short-term needs.',
+    description: 'Providing skilled professionals for temporary and project-based requirements.',
     icon: 'Clock',
+    image: '/images/services/srv-temp-staffing.webp',
     order_index: 2,
   },
   {
-    id: 'bulk-hiring',
+    id: 'leadership-hiring',
     line: 'RECRUITMENT',
-    title: 'Bulk Hiring',
-    description: 'Large-volume, time-bound hiring with structured screening and onboarding support.',
-    icon: 'Users',
+    title: 'Leadership Hiring',
+    description: 'Identifying experienced professionals for managerial and leadership roles.',
+    icon: 'Briefcase',
+    image: '/images/services/srv-leadership-hiring.webp',
     order_index: 3,
   },
   {
-    id: 'executive-search',
+    id: 'niche-talent-acquisition',
     line: 'RECRUITMENT',
-    title: 'Executive Search',
-    description: 'Confidential, retained search for senior leadership and C-suite roles.',
-    icon: 'Briefcase',
+    title: 'Niche Talent Acquisition',
+    description: 'Attracting specialized professionals with expertise for unique and hard-to-fill positions.',
+    icon: 'Target',
+    image: '/images/services/srv-niche-talent.webp',
     order_index: 4,
   },
   {
-    id: 'campus-recruitment',
+    id: 'lateral-hiring',
     line: 'RECRUITMENT',
-    title: 'Campus Recruitment',
-    description: 'Fresher hiring through campus drives, assessments and talent pipelines.',
-    icon: 'GraduationCap',
+    title: 'Lateral Hiring',
+    description: 'Recruiting experienced professionals to meet specific business requirements.',
+    icon: 'TrendingUp',
+    image: '/images/services/srv-lateral-hiring.webp',
     order_index: 5,
   },
   {
-    id: 'sourcing-screening',
+    id: 'recruitment-process-outsourcing',
     line: 'RECRUITMENT',
-    title: 'Candidate Sourcing & Screening',
-    description: 'Targeted sourcing, profile evaluation and shortlisting of qualified candidates.',
-    icon: 'Search',
+    title: 'Recruitment Process Outsourcing (RPO)',
+    description: 'End-to-end recruitment lifecycle management and talent acquisition outsourcing.',
+    icon: 'Layers',
+    image: '/images/services/srv-rpo.webp',
     order_index: 6,
-  },
-  {
-    id: 'interview-coordination',
-    line: 'RECRUITMENT',
-    title: 'Interview Scheduling & Coordination',
-    description: 'Seamless coordination between candidates and hiring teams.',
-    icon: 'Calendar',
-    order_index: 7,
   },
 ];
 
@@ -86,57 +106,55 @@ const DEFAULT_PAYROLL = [
     id: 'payroll-processing',
     line: 'PAYROLL',
     title: 'Payroll Processing',
-    description: 'Accurate, on-time monthly payroll execution.',
+    description: 'Accurate and timely monthly payroll calculation and execution.',
     icon: 'Calculator',
+    image: '/images/services/srv-payroll-processing.webp',
     order_index: 1,
   },
   {
     id: 'salary-disbursement',
     line: 'PAYROLL',
-    title: 'Salary Calculation & Disbursement Support',
-    description: 'Error-free computation and smooth salary release.',
+    title: 'Salary Calculation & Disbursement',
+    description: 'Managing salary components, deductions, and employee payment coordination.',
     icon: 'Coins',
+    image: '/images/services/srv-salary-disbursement.webp',
     order_index: 2,
-  },
-  {
-    id: 'payslip-generation',
-    line: 'PAYROLL',
-    title: 'Payslip Generation',
-    description: 'Clear, branded and compliant payslips for every employee.',
-    icon: 'FileText',
-    order_index: 3,
   },
   {
     id: 'attendance-leave',
     line: 'PAYROLL',
     title: 'Attendance & Leave Management',
-    description: 'Integrated tracking of attendance, leave balances and adjustments.',
+    description: 'Tracking employee attendance, leave records, and payroll inputs.',
     icon: 'CalendarCheck',
-    order_index: 4,
+    image: '/images/services/srv-attendance-leave.webp',
+    order_index: 3,
   },
   {
     id: 'pf-esi-support',
     line: 'PAYROLL',
     title: 'PF & ESI Support',
-    description: 'Statutory registration, calculation, filing and challan support.',
+    description: 'Supporting PF and ESI enrollment, contribution calculations, and compliance documentation.',
     icon: 'ShieldCheck',
-    order_index: 5,
+    image: '/images/services/srv-pf-esi-support.webp',
+    order_index: 4,
   },
   {
     id: 'payroll-reports',
     line: 'PAYROLL',
     title: 'Payroll Reports & Documentation',
-    description: 'Audit-ready reports, registers and records.',
+    description: 'Generating audit-ready payroll reports, employee salary registers, and documentation.',
     icon: 'FileSpreadsheet',
-    order_index: 6,
+    image: '/images/services/srv-payroll-reports.webp',
+    order_index: 5,
   },
   {
     id: 'full-final-settlement',
     line: 'PAYROLL',
     title: 'Full & Final Settlement',
-    description: 'Timely, compliant processing of exit dues and clearances.',
+    description: 'Managing final salary calculations, deductions, and employee exit settlement documentation.',
     icon: 'CheckCircle2',
-    order_index: 7,
+    image: '/images/services/srv-full-final-settlement.webp',
+    order_index: 6,
   },
 ];
 
@@ -241,50 +259,22 @@ export default function Services({ onOpenConsultModal }) {
         style={{
           position: 'relative',
           backgroundColor: '#FAF8F5',
-          backgroundImage: `linear-gradient(90deg, rgba(250, 248, 245, 0.98) 0%, rgba(250, 248, 245, 0.92) 50%, rgba(250, 248, 245, 0.62) 80%, rgba(250, 248, 245, 0.38) 100%), url(${
-            activePractice === 'payroll' ? '/images/services/payroll-hero.webp' : '/images/services/recruitment-hero.webp'
-          })`,
+          minHeight: 'clamp(460px, 52vh, 560px)',
+          display: 'flex',
+          alignItems: 'center',
+          backgroundImage: `linear-gradient(90deg, rgba(250, 248, 245, 0.98) 0%, rgba(250, 248, 245, 0.93) 48%, rgba(250, 248, 245, 0.65) 75%, rgba(250, 248, 245, 0.22) 100%), url(${activePractice === 'payroll' ? '/images/services/payroll-hero.webp' : '/images/services/recruitment-hero.webp'
+            })`,
           backgroundPosition: 'right center',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
           borderBottom: '1px solid var(--line)',
-          padding: '80px 0 64px 0',
+          padding: '100px 0',
           transition: 'background-image 0.3s ease',
           overflow: 'hidden',
         }}
       >
-        <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}>
+        <div className="container" style={{ width: '100%', position: 'relative', zIndex: 1 }}>
           <div style={{ maxWidth: '800px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-              <span
-                style={{
-                  fontSize: '0.75rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.12em',
-                  fontWeight: 700,
-                  color: activePractice === 'payroll' ? '#059669' : 'var(--sky-600)',
-                  display: 'inline-block',
-                }}
-              >
-                WHAT WE DO • {activePractice === 'payroll' ? 'PAYROLL PRACTICE' : 'RECRUITMENT PRACTICE'}
-              </span>
-              <span style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: activePractice === 'payroll' ? '#059669' : 'var(--sky-600)' }} />
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  padding: '2px 8px',
-                  borderRadius: '4px',
-                  backgroundColor: activePractice === 'payroll' ? '#F0FDF4' : '#EFF6FF',
-                  color: activePractice === 'payroll' ? '#166534' : '#1E40AF',
-                  border: `1px solid ${activePractice === 'payroll' ? '#BBF7D0' : '#BFDBFE'}`,
-                }}
-              >
-                7 Specialized Offerings
-              </span>
-            </div>
-
             <h1
               style={{
                 fontFamily: 'var(--font-heading)',
@@ -296,7 +286,7 @@ export default function Services({ onOpenConsultModal }) {
                 letterSpacing: '-0.02em',
               }}
             >
-              Our Services
+              {activePractice === 'recruitment' ? 'Beyond Hiring. Shaping Future Leaders.' : 'Simplifying Payroll. Strengthening Workforce Management.'}
             </h1>
 
             <p
@@ -309,9 +299,9 @@ export default function Services({ onOpenConsultModal }) {
                 maxWidth: '680px',
               }}
             >
-              {activePractice === 'payroll'
-                ? 'Accurate monthly payroll execution, statutory PF & ESI compliance, payslip generation, and audit-ready governance.'
-                : 'Full-cycle permanent hiring, executive search, campus recruitment, and flexible workforce staffing.'}
+              {activePractice === 'recruitment'
+                ? 'We go beyond filling positions to identify quality professionals with the skills, experience, and leadership potential to drive business growth.'
+                : 'We deliver reliable payroll solutions that simplify salary processing, statutory compliance, employee records, and workforce administration.'}
             </p>
           </div>
         </div>
@@ -329,26 +319,9 @@ export default function Services({ onOpenConsultModal }) {
             scrollMarginTop: '80px',
           }}
         >
-          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
+          <div className="container">
             {/* Practice Header & Introduction */}
             <div style={{ maxWidth: '880px', marginBottom: '40px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    fontWeight: 700,
-                    color: 'var(--sky-600)',
-                  }}
-                >
-                  PRACTICE AREA 01 • TALENT ACQUISITION
-                </span>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: 'var(--sky-600)' }} />
-                <span style={{ fontSize: '0.72rem', color: 'var(--ink)', fontWeight: 600 }}>
-                  Showing 7 Recruitment Services
-                </span>
-              </div>
               <h2
                 style={{
                   fontFamily: 'var(--font-heading)',
@@ -362,339 +335,294 @@ export default function Services({ onOpenConsultModal }) {
                 Recruitment Services
               </h2>
               <p style={{ fontSize: '1.05rem', color: 'var(--ink)', lineHeight: 1.65, margin: 0 }}>
-                Full-cycle hiring of permanent talent across levels and functions. Flexible workforce solutions for project-based and short-term needs, time-bound bulk hiring, and confidential retained executive search for senior leadership and C-suite roles.
+                We provide strategic recruitment solutions tailored to each organization's hiring needs. Our approach focuses on identifying and attracting quality professionals who bring the right expertise, demonstrate leadership potential, strengthen teams, and contribute to long-term business growth.
               </p>
             </div>
 
             {/* Value-Add Enhancement: Recruitment Practice KPI Performance Strip */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                gap: '16px',
-                marginBottom: '48px',
-              }}
-            >
+            <div className="kpi-strip-grid">
               {[
-                { number: '98.4%', label: 'Mandate Fulfillment Rate', note: 'Retained executive placement accuracy' },
-                { number: '14 Days', label: 'Average Shortlist TAT', note: 'Calibrated first-round profiles' },
-                { number: '500+', label: 'Senior Appointments', note: 'Board advisory & C-suite placements' },
-                { number: '100% Retained', label: 'Confidentiality Assurance', note: 'Strict blind-search protocols' },
-              ].map((kpi, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    backgroundColor: '#FAF8F5',
-                    border: '1px solid var(--line)',
-                    borderRadius: '8px',
-                    padding: '20px 22px',
-                  }}
-                >
+                {
+                  icon: Clock,
+                  metric: '14 Days',
+                  title: 'Average Shortlisting Time',
+                  desc: 'Faster hiring, greater efficiency.',
+                },
+                {
+                  icon: Target,
+                  metric: '95%',
+                  title: 'Placement Success Rate',
+                  desc: 'Right talent, right fit.',
+                },
+                {
+                  icon: Users,
+                  metric: 'Quality-First',
+                  title: 'Qualified Candidates',
+                  desc: 'Skilled professionals for your growth.',
+                },
+                {
+                  icon: Handshake,
+                  metric: 'Client-Focused',
+                  title: 'Client Satisfaction',
+                  desc: 'A trusted hiring partner.',
+                },
+                {
+                  icon: TrendingUp,
+                  metric: 'Long-Term',
+                  title: 'Retention Focus',
+                  desc: 'Building lasting teams.',
+                },
+              ].map((kpi, idx) => {
+                const IconComponent = kpi.icon;
+                return (
                   <div
+                    key={idx}
+                    className="kpi-card-item"
                     style={{
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1.75rem',
-                      fontWeight: 800,
-                      color: 'var(--navy-900)',
-                      lineHeight: 1.1,
-                      marginBottom: '6px',
+                      backgroundColor: 'var(--white)',
+                      border: '1px solid var(--line)',
+                      borderRadius: '10px',
+                      padding: '16px 14px',
+                      display: 'flex',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: '12px',
+                      boxShadow: '0 2px 6px rgba(7, 20, 38, 0.03)',
+                      transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
                     }}
                   >
-                    {kpi.number}
-                  </div>
-                  <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--sky-600)', marginBottom: '3px' }}>
-                    {kpi.label}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--ink)' }}>
-                    {kpi.note}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Responsive Card Grid: Exactly the 7 Recruitment Services */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-                gap: '24px',
-                marginBottom: '64px',
-              }}
-            >
-              {services.recruitment.map((srv) => (
-                <div
-                  key={srv.id}
-                  className="service-card-interactive"
-                  style={{
-                    backgroundColor: 'var(--white)',
-                    border: '1px solid var(--line)',
-                    borderRadius: '8px',
-                    padding: '32px 28px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    boxShadow: '0 2px 8px rgba(7, 20, 38, 0.03)',
-                    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div>
                     <div
                       style={{
-                        width: '48px',
-                        height: '48px',
-                        borderRadius: '6px',
-                        backgroundColor: 'rgba(15, 127, 196, 0.08)',
+                        width: '42px',
+                        height: '42px',
+                        minWidth: '42px',
+                        borderRadius: '50%',
+                        backgroundColor: 'rgba(0, 102, 204, 0.08)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        marginBottom: '20px',
+                        color: '#0066cc',
+                        flexShrink: 0,
                       }}
                     >
-                      <ServiceIcon name={srv.icon} size={24} color="var(--sky-600)" />
+                      <IconComponent size={21} />
                     </div>
-
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-heading)',
-                        fontSize: '1.25rem',
-                        color: 'var(--navy-900)',
-                        fontWeight: 700,
-                        margin: '0 0 10px 0',
-                        lineHeight: 1.3,
-                      }}
-                    >
-                      {srv.title}
-                    </h3>
-
-                    <p
-                      style={{
-                        fontSize: '0.875rem',
-                        color: 'var(--ink)',
-                        lineHeight: 1.6,
-                        margin: '0 0 24px 0',
-                      }}
-                    >
-                      {srv.description}
-                    </p>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontFamily: 'var(--font-heading)',
+                          fontSize: 'clamp(1.05rem, 1.22vw, 1.25rem)',
+                          fontWeight: 800,
+                          color: 'var(--navy-900)',
+                          lineHeight: 1.15,
+                          letterSpacing: '-0.01em',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {kpi.metric}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: 'var(--font-heading)',
+                          fontSize: '0.825rem',
+                          fontWeight: 700,
+                          color: 'var(--navy-900)',
+                          lineHeight: 1.25,
+                        }}
+                      >
+                        {kpi.title}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '0.74rem',
+                          color: 'var(--ink)',
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {kpi.desc}
+                      </div>
+                    </div>
                   </div>
-
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEnquiry(srv.title)}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        padding: 0,
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        fontSize: '0.8125rem',
-                        fontWeight: 700,
-                        color: 'var(--sky-600)',
-                        textDecoration: 'none',
-                        transition: 'gap 0.2s ease',
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.gap = '10px')}
-                      onMouseLeave={(e) => (e.currentTarget.style.gap = '6px')}
-                    >
-                      <span>Enquire</span>
-                      <ArrowRight size={15} />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            {/* "How We Work" 4-Step Strip for Recruitment */}
-            <div
-              style={{
-                backgroundColor: '#FAF8F5',
-                border: '1px solid var(--line)',
-                borderRadius: '8px',
-                padding: '36px 32px',
-                marginBottom: '64px',
-              }}
-            >
-              <div style={{ marginBottom: '24px' }}>
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    fontWeight: 700,
-                    color: 'var(--sky-600)',
-                  }}
-                >
-                  OPERATIONAL METHODOLOGY
-                </span>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.25rem',
-                    color: 'var(--navy-900)',
-                    fontWeight: 700,
-                    margin: '4px 0 0 0',
-                  }}
-                >
-                  How We Deliver Recruitment Mandates
-                </h3>
-              </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                  gap: '24px',
-                  position: 'relative',
-                }}
-              >
-                {[
-                  { step: '01', title: 'Understand', desc: 'Calibrate candidate persona, technical competencies, and corporate governance requirements.' },
-                  { step: '02', title: 'Source', desc: 'Deploy direct executive search, proprietary databases, and targeted active networks.' },
-                  { step: '03', title: 'Screen', desc: 'Perform multi-stage credential validation, pedigree audits, and behavioural interviews.' },
-                  { step: '04', title: 'Place', desc: 'Guide offer structuring, candidate transition, and 90-day retention verification.' },
-                ].map((st) => (
-                  <div key={st.step} style={{ position: 'relative' }}>
-                    <div
-                      style={{
-                        fontSize: '0.8125rem',
-                        fontWeight: 800,
-                        color: 'var(--sky-600)',
-                        fontFamily: 'monospace',
-                        marginBottom: '6px',
-                      }}
-                    >
-                      STEP {st.step}
+            {/* Responsive Card Grid: 6 Recruitment Services with Left Thumbnail Images */}
+            <div className="recruitment-card-grid">
+              {services.recruitment.map((srv) => {
+                const cardImg = srv.image || RECRUITMENT_IMAGES[srv.id] || '/images/services/srv-permanent-recruitment.webp';
+                return (
+                  <div
+                    key={srv.id}
+                    className="recruitment-service-card"
+                    onClick={() => handleOpenEnquiry(srv.title)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <div className="recruitment-card-img-wrap">
+                      <img
+                        src={cardImg}
+                        alt={srv.title}
+                        loading="lazy"
+                      />
                     </div>
-                    <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem', color: 'var(--navy-900)', fontWeight: 700, margin: '0 0 6px 0' }}>
-                      {st.title}
-                    </h4>
-                    <p style={{ fontSize: '0.8125rem', color: 'var(--ink)', lineHeight: 1.55, margin: 0 }}>
-                      {st.desc}
-                    </p>
+
+                    <div className="recruitment-card-body">
+                      <div>
+                        <div
+                          style={{
+                            width: '36px',
+                            height: '36px',
+                            borderRadius: '50%',
+                            backgroundColor: 'rgba(0, 102, 204, 0.08)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: '#0066cc',
+                            marginBottom: '10px',
+                          }}
+                        >
+                          <ServiceIcon name={srv.icon} size={19} color="#0066cc" />
+                        </div>
+
+                        <h3
+                          style={{
+                            fontFamily: 'var(--font-heading)',
+                            fontSize: '1.1rem',
+                            color: 'var(--navy-900)',
+                            fontWeight: 700,
+                            margin: '0 0 6px 0',
+                            lineHeight: 1.25,
+                          }}
+                        >
+                          {srv.title}
+                        </h3>
+
+                        <p
+                          style={{
+                            fontSize: '0.8125rem',
+                            color: 'var(--ink)',
+                            lineHeight: 1.5,
+                            margin: '0 0 16px 0',
+                          }}
+                        >
+                          {srv.description}
+                        </p>
+                      </div>
+
+                      <div>
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            fontSize: '0.8125rem',
+                            fontWeight: 700,
+                            color: 'var(--sky-600)',
+                            textDecoration: 'none',
+                            transition: 'gap 0.2s ease',
+                          }}
+                          className="enquire-cta-link"
+                        >
+                          <span>Enquire</span>
+                          <ArrowRight size={14} />
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
+                );
+              })}
             </div>
 
-            {/* Value-Add Enhancement: Recruitment Practice Institutional FAQs */}
+            {/* Finding the Right Talent. Building Stronger Teams. - Recruitment Process Flow */}
             <div
               style={{
                 backgroundColor: 'var(--white)',
                 border: '1px solid var(--line)',
-                borderRadius: '8px',
-                padding: '36px 32px',
-                marginBottom: '48px',
+                borderRadius: '12px',
+                padding: '44px 36px',
+                marginBottom: '64px',
+                boxShadow: '0 2px 10px rgba(7, 20, 38, 0.02)',
               }}
             >
-              <div style={{ marginBottom: '24px' }}>
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    fontWeight: 700,
-                    color: 'var(--sky-600)',
-                  }}
-                >
-                  PRACTICE ADVISORY FAQ
-                </span>
+              {/* Header text from Image 1 */}
+              <div style={{ maxWidth: '840px', marginBottom: '40px' }}>
                 <h3
                   style={{
                     fontFamily: 'var(--font-heading)',
-                    fontSize: '1.25rem',
+                    fontSize: 'clamp(1.5rem, 2.5vw, 2.1rem)',
                     color: 'var(--navy-900)',
                     fontWeight: 700,
-                    margin: '4px 0 0 0',
+                    margin: '0 0 12px 0',
+                    lineHeight: 1.25,
+                    letterSpacing: '-0.01em',
                   }}
                 >
-                  Key Parameters of Our Recruitment Engagements
+                  Finding the Right Talent. Building Stronger Teams.
                 </h3>
+                <p
+                  style={{
+                    fontSize: 'clamp(0.9rem, 1.2vw, 1rem)',
+                    color: 'var(--ink)',
+                    lineHeight: 1.65,
+                    margin: 0,
+                  }}
+                >
+                  At Techora, we follow a structured recruitment process to connect businesses with the right professionals. From understanding hiring requirements to final candidate selection, we focus on quality, efficiency, and the right fit.
+                </p>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {/* 4 Steps with double-circle icons and arrows */}
+              <div className="process-flow-grid">
                 {[
                   {
-                    q: 'How does TECHORA conduct confidential senior executive search?',
-                    a: 'Retained executive mandates are handled under strict non-disclosure protocols. We engage directly with senior leadership candidates via blind corporate briefings, ensuring complete corporate discretion before mutual NDA execution.',
+                    step: '01',
+                    icon: FileText,
+                    title: '01. Understand Requirements',
+                    desc: "Understand the client's business needs, job roles and hiring expectations.",
                   },
                   {
-                    q: 'What replacement guarantee applies to permanent appointments?',
-                    a: 'All full-time permanent placements include our standard 90-day institutional replacement guarantee. If a placed candidate departs within 90 days, our practice provides a verified replacement dossier at zero additional advisory fee.',
+                    step: '02',
+                    icon: Search,
+                    title: '02. Identify Talent',
+                    desc: 'Find suitable candidates through relevant recruitment channels.',
                   },
                   {
-                    q: 'Can TECHORA coordinate campus recruitment and nationwide bulk hiring?',
-                    a: 'Yes. Our volume recruitment infrastructure deploys dedicated assessment teams, automated candidate screening, and structured pan-India recruitment drives for high-growth tech, financial services, and industrial enterprises.',
+                    step: '03',
+                    icon: Users,
+                    title: '03. Evaluate & Shortlist',
+                    desc: 'Assess candidate skills, experience and suitability for the role.',
                   },
                   {
-                    q: 'How do you coordinate interview scheduling between candidates and hiring committees?',
-                    a: 'Our coordinators handle complete multi-tier scheduling, pre-interview technical setup, briefing packets for executive interviewers, and real-time candidate availability tracking.',
+                    step: '04',
+                    icon: Handshake,
+                    title: '04. Connect & Hire',
+                    desc: 'Coordinate interviews and support the selection and hiring process.',
                   },
-                ].map((faq, index) => {
-                  const isOpen = openFaqIndex === index;
+                ].map((st, idx, arr) => {
+                  const StepIcon = st.icon;
                   return (
-                    <div
-                      key={index}
-                      style={{
-                        border: '1px solid var(--line)',
-                        borderRadius: '6px',
-                        overflow: 'hidden',
-                        transition: 'border-color 0.2s ease',
-                      }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaqIndex(isOpen ? -1 : index)}
-                        style={{
-                          width: '100%',
-                          textAlign: 'left',
-                          padding: '16px 20px',
-                          backgroundColor: isOpen ? '#FAF8F5' : 'var(--white)',
-                          border: 'none',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          gap: '16px',
-                          color: 'var(--navy-900)',
-                          fontWeight: 700,
-                          fontSize: '0.9375rem',
-                        }}
-                      >
-                        <span>{faq.q}</span>
-                        <ChevronDown
-                          size={18}
-                          color="var(--sky-600)"
-                          style={{
-                            transform: isOpen ? 'rotate(180deg)' : 'none',
-                            transition: 'transform 0.2s ease',
-                            flexShrink: 0,
-                          }}
-                        />
-                      </button>
-                      {isOpen && (
-                        <div
-                          style={{
-                            padding: '14px 20px 18px 20px',
-                            backgroundColor: '#FAF8F5',
-                            borderTop: '1px solid var(--line)',
-                            fontSize: '0.875rem',
-                            color: 'var(--ink)',
-                            lineHeight: 1.6,
-                          }}
-                        >
-                          {faq.a}
+                    <React.Fragment key={st.step}>
+                      <div className="process-step-item">
+                        <div className="process-step-circle-outer">
+                          <div className="process-step-circle-inner">
+                            <StepIcon size={22} color="#0066cc" />
+                          </div>
+                        </div>
+                        <h4 className="process-step-title">{st.title}</h4>
+                        <p className="process-step-desc">{st.desc}</p>
+                      </div>
+                      {idx < arr.length - 1 && (
+                        <div className="process-step-arrow">
+                          <ChevronRight size={22} color="#0066cc" />
                         </div>
                       )}
-                    </div>
+                    </React.Fragment>
                   );
                 })}
               </div>
             </div>
+
+
 
             {/* Seamless Switcher Banner to Payroll Services */}
             <div
@@ -745,26 +673,9 @@ export default function Services({ onOpenConsultModal }) {
             scrollMarginTop: '80px',
           }}
         >
-          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
+          <div className="container">
             {/* Practice Header & Introduction */}
             <div style={{ maxWidth: '880px', marginBottom: '40px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    fontWeight: 700,
-                    color: '#059669',
-                  }}
-                >
-                  PRACTICE AREA 02 • STATUTORY &amp; WORKFORCE GOVERNANCE
-                </span>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: '#059669' }} />
-                <span style={{ fontSize: '0.72rem', color: 'var(--ink)', fontWeight: 600 }}>
-                  Showing 7 Payroll Services
-                </span>
-              </div>
               <h2
                 style={{
                   fontFamily: 'var(--font-heading)',
@@ -778,151 +689,183 @@ export default function Services({ onOpenConsultModal }) {
                 Payroll Services
               </h2>
               <p style={{ fontSize: '1.05rem', color: 'var(--ink)', lineHeight: 1.65, margin: 0 }}>
-                Accurate, on-time monthly payroll execution with error-free salary computation and smooth disbursement support. We generate clear, branded payslips, manage attendance and leave, deliver statutory PF &amp; ESI filing, audit-ready documentation, and timely exit clearances.
+                Techora provides structured payroll solutions to help businesses manage employee compensation accurately and efficiently. From monthly salary processing and payslip generation to statutory compliance, attendance management, and final settlements, we help simplify payroll administration.
               </p>
             </div>
 
-            {/* Value-Add Enhancement: Payroll Practice Compliance Strip */}
+            {/* Four Highlight Boxes: Payroll Core Pillars */}
             <div
+              className="payroll-highlight-grid"
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                gridTemplateColumns: 'repeat(4, 1fr)',
                 gap: '16px',
                 marginBottom: '48px',
               }}
             >
               {[
-                { number: '100%', label: 'Statutory Compliance', note: 'PF, ESI, PT, and TDS returns' },
-                { number: 'Zero-Defect', label: 'Salary Computation', note: 'Dual-reconciled monthly registers' },
-                { number: '48 Hours', label: 'F&F Settlement Turnaround', note: 'Audit-ready clearance dossiers' },
-                { number: 'Bank-Grade', label: 'Data & Payslip Security', note: 'Encrypted monthly employee delivery' },
-              ].map((kpi, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    backgroundColor: 'var(--white)',
-                    border: '1px solid var(--line)',
-                    borderRadius: '8px',
-                    padding: '20px 22px',
-                  }}
-                >
+                {
+                  icon: Calculator,
+                  title: 'Accurate Payroll',
+                  desc: 'Focus on precise salary calculations.',
+                },
+                {
+                  icon: ShieldCheck,
+                  title: 'Statutory Compliance',
+                  desc: 'PF, ESI and applicable statutory support.',
+                },
+                {
+                  icon: Clock,
+                  title: 'Timely Processing',
+                  desc: 'Structured monthly payroll cycles.',
+                },
+                {
+                  icon: Lock,
+                  title: 'Data Confidentiality',
+                  desc: 'Secure handling of employee payroll information.',
+                },
+              ].map((item, idx) => {
+                const IconComponent = item.icon;
+                return (
                   <div
+                    key={idx}
+                    className="payroll-highlight-card"
                     style={{
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1.75rem',
-                      fontWeight: 800,
-                      color: 'var(--navy-900)',
-                      lineHeight: 1.1,
-                      marginBottom: '6px',
+                      backgroundColor: 'var(--white)',
+                      border: '1px solid var(--line)',
+                      borderRadius: '10px',
+                      padding: '24px 22px',
+                      boxShadow: '0 2px 6px rgba(7, 20, 38, 0.03)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
                     }}
                   >
-                    {kpi.number}
-                  </div>
-                  <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#059669', marginBottom: '3px' }}>
-                    {kpi.label}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--ink)' }}>
-                    {kpi.note}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Responsive Card Grid: Exactly the 7 Payroll Services */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-                gap: '24px',
-                marginBottom: '64px',
-              }}
-            >
-              {services.payroll.map((srv) => (
-                <div
-                  key={srv.id}
-                  className="service-card-interactive"
-                  style={{
-                    backgroundColor: 'var(--white)',
-                    border: '1px solid var(--line)',
-                    borderRadius: '8px',
-                    padding: '32px 28px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    boxShadow: '0 2px 8px rgba(7, 20, 38, 0.03)',
-                    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div>
                     <div
                       style={{
-                        width: '48px',
-                        height: '48px',
-                        borderRadius: '6px',
-                        backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '50%',
+                        backgroundColor: 'rgba(5, 150, 105, 0.08)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        marginBottom: '20px',
+                        color: '#059669',
+                        marginBottom: '16px',
                       }}
                     >
-                      <ServiceIcon name={srv.icon} size={24} color="#059669" />
+                      <IconComponent size={21} />
                     </div>
-
-                    <h3
+                    <div
                       style={{
                         fontFamily: 'var(--font-heading)',
-                        fontSize: '1.25rem',
-                        color: 'var(--navy-900)',
+                        fontSize: '1.125rem',
                         fontWeight: 700,
-                        margin: '0 0 10px 0',
-                        lineHeight: 1.3,
+                        color: 'var(--navy-900)',
+                        lineHeight: 1.25,
+                        marginBottom: '8px',
                       }}
                     >
-                      {srv.title}
-                    </h3>
-
-                    <p
+                      {item.title}
+                    </div>
+                    <div
                       style={{
                         fontSize: '0.875rem',
                         color: 'var(--ink)',
-                        lineHeight: 1.6,
-                        margin: '0 0 24px 0',
+                        lineHeight: 1.5,
                       }}
                     >
-                      {srv.description}
-                    </p>
+                      {item.desc}
+                    </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEnquiry(srv.title)}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        padding: 0,
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        fontSize: '0.8125rem',
-                        fontWeight: 700,
-                        color: 'var(--sky-600)',
-                        textDecoration: 'none',
-                        transition: 'gap 0.2s ease',
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.gap = '10px')}
-                      onMouseLeave={(e) => (e.currentTarget.style.gap = '6px')}
-                    >
-                      <span>Enquire</span>
-                      <ArrowRight size={15} />
-                    </button>
+            {/* Responsive Card Grid: 6 Payroll Services with Left Thumbnail Images */}
+            <div className="payroll-card-grid">
+              {services.payroll.map((srv) => {
+                const cardImg = srv.image || PAYROLL_IMAGES[srv.id] || '/images/services/srv-payroll-processing.webp';
+                return (
+                  <div
+                    key={srv.id}
+                    className="payroll-service-card"
+                    onClick={() => handleOpenEnquiry(srv.title)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <div className="payroll-card-img-wrap">
+                      <img
+                        src={cardImg}
+                        alt={srv.title}
+                        loading="lazy"
+                      />
+                    </div>
+
+                    <div className="payroll-card-body">
+                      <div>
+                        <div
+                          style={{
+                            width: '36px',
+                            height: '36px',
+                            borderRadius: '50%',
+                            backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: '#059669',
+                            marginBottom: '10px',
+                          }}
+                        >
+                          <ServiceIcon name={srv.icon} size={19} color="#059669" />
+                        </div>
+
+                        <h3
+                          style={{
+                            fontFamily: 'var(--font-heading)',
+                            fontSize: '1.1rem',
+                            color: 'var(--navy-900)',
+                            fontWeight: 700,
+                            margin: '0 0 6px 0',
+                            lineHeight: 1.25,
+                          }}
+                        >
+                          {srv.title}
+                        </h3>
+
+                        <p
+                          style={{
+                            fontSize: '0.8125rem',
+                            color: 'var(--ink)',
+                            lineHeight: 1.5,
+                            margin: '0 0 16px 0',
+                          }}
+                        >
+                          {srv.description}
+                        </p>
+                      </div>
+
+                      <div>
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            fontSize: '0.8125rem',
+                            fontWeight: 700,
+                            color: '#059669',
+                            textDecoration: 'none',
+                            transition: 'gap 0.2s ease',
+                          }}
+                          className="payroll-enquire-cta-link"
+                        >
+                          <span>Enquire</span>
+                          <ArrowRight size={14} />
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* "How We Work" 4-Step Strip for Payroll */}
@@ -996,121 +939,6 @@ export default function Services({ onOpenConsultModal }) {
               </div>
             </div>
 
-            {/* Value-Add Enhancement: Payroll Practice Statutory FAQs */}
-            <div
-              style={{
-                backgroundColor: 'var(--white)',
-                border: '1px solid var(--line)',
-                borderRadius: '8px',
-                padding: '36px 32px',
-                marginBottom: '48px',
-              }}
-            >
-              <div style={{ marginBottom: '24px' }}>
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    fontWeight: 700,
-                    color: '#059669',
-                  }}
-                >
-                  STATUTORY &amp; TAX FAQ
-                </span>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.25rem',
-                    color: 'var(--navy-900)',
-                    fontWeight: 700,
-                    margin: '4px 0 0 0',
-                  }}
-                >
-                  Payroll Governance &amp; Regulatory Standards
-                </h3>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {[
-                  {
-                    q: 'How does TECHORA guarantee pan-India multi-state statutory compliance?',
-                    a: 'Our in-house payroll compliance directors actively monitor state-level changes in Professional Tax (PT), Labour Welfare Fund (LWF), and Shops & Establishments registrations across every Indian territory.',
-                  },
-                  {
-                    q: 'How are employee payslips delivered and secured?',
-                    a: 'Payslips are generated in PDF format with personal PIN/password encryption and dispatched automatically to corporate or personal emails immediately post disbursement validation.',
-                  },
-                  {
-                    q: 'What is the processing turnaround time for Full & Final (F&F) settlements?',
-                    a: 'We process full exit dues—including gratuity, leave encashment calculations, and statutory deductions—within 48 to 72 business hours upon clearance sign-off.',
-                  },
-                  {
-                    q: 'Do you provide audit-ready PF and ESI challans for corporate annual audits?',
-                    a: 'Yes. Every monthly cycle concludes with audit-ready electronic inspection challans (ECRs), return acknowledgements, and monthly payroll registers stored in structured digital archives.',
-                  },
-                ].map((faq, index) => {
-                  const isOpen = openFaqIndex === index;
-                  return (
-                    <div
-                      key={index}
-                      style={{
-                        border: '1px solid var(--line)',
-                        borderRadius: '6px',
-                        overflow: 'hidden',
-                        transition: 'border-color 0.2s ease',
-                      }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaqIndex(isOpen ? -1 : index)}
-                        style={{
-                          width: '100%',
-                          textAlign: 'left',
-                          padding: '16px 20px',
-                          backgroundColor: isOpen ? '#FAF8F5' : 'var(--white)',
-                          border: 'none',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          gap: '16px',
-                          color: 'var(--navy-900)',
-                          fontWeight: 700,
-                          fontSize: '0.9375rem',
-                        }}
-                      >
-                        <span>{faq.q}</span>
-                        <ChevronDown
-                          size={18}
-                          color="#059669"
-                          style={{
-                            transform: isOpen ? 'rotate(180deg)' : 'none',
-                            transition: 'transform 0.2s ease',
-                            flexShrink: 0,
-                          }}
-                        />
-                      </button>
-                      {isOpen && (
-                        <div
-                          style={{
-                            padding: '14px 20px 18px 20px',
-                            backgroundColor: '#FAF8F5',
-                            borderTop: '1px solid var(--line)',
-                            fontSize: '0.875rem',
-                            color: 'var(--ink)',
-                            lineHeight: 1.6,
-                          }}
-                        >
-                          {faq.a}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Seamless Switcher Banner to Recruitment Services */}
             <div
               style={{
@@ -1148,117 +976,78 @@ export default function Services({ onOpenConsultModal }) {
       )}
 
       {/* =====================================================================
-          CLOSING CTA BAND IN DARK NAVY
+          CLOSING CTA BAND: TALENT & LEADERSHIP PANORAMA
           ===================================================================== */}
       <section
         style={{
-          backgroundColor: 'var(--navy-900)',
-          color: 'var(--white)',
-          padding: '88px 0',
           position: 'relative',
+          backgroundColor: '#05163c',
+          color: 'var(--white)',
+          padding: '84px 0',
+          backgroundImage: `linear-gradient(90deg, rgba(5, 22, 60, 0.98) 0%, rgba(5, 22, 60, 0.92) 42%, rgba(5, 22, 60, 0.60) 70%, rgba(5, 22, 60, 0.15) 100%), url(/images/services/talent-cta-banner.webp)`,
+          backgroundPosition: 'right center',
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
           overflow: 'hidden',
+          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
-        <div className="container" style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
-          <span
-            style={{
-              fontSize: '0.75rem',
-              textTransform: 'uppercase',
-              letterSpacing: '0.12em',
-              fontWeight: 700,
-              color: 'var(--sky-500)',
-              display: 'inline-block',
-              marginBottom: '12px',
-            }}
-          >
-            ENTERPRISE ADVISORY &amp; SOLUTIONS
-          </span>
-
-          <h2
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(2rem, 3.8vw, 2.75rem)',
-              color: 'var(--white)',
-              fontWeight: 700,
-              margin: '0 0 16px 0',
-              lineHeight: 1.2,
-            }}
-          >
-            Need a tailored solution?
-          </h2>
-
-          <p
-            style={{
-              fontSize: '1.05rem',
-              color: 'rgba(255, 255, 255, 0.75)',
-              maxWidth: '640px',
-              margin: '0 auto 36px auto',
-              lineHeight: 1.6,
-            }}
-          >
-            Discuss your organization's workforce planning or payroll compliance requirements with a senior practice director.
-          </p>
-
-          <div
-            style={{
-              display: 'flex',
-              gap: '16px',
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => handleOpenEnquiry(activePractice === 'recruitment' ? 'Permanent Recruitment' : 'Payroll Processing')}
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{ maxWidth: '680px' }}>
+            <h2
               style={{
-                backgroundColor: 'var(--sky-600)',
+                fontFamily: 'var(--font-heading)',
+                fontSize: 'clamp(2.1rem, 3.8vw, 2.9rem)',
                 color: 'var(--white)',
-                padding: '14px 28px',
-                borderRadius: '4px',
-                fontSize: '0.9375rem',
-                fontWeight: 600,
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                transition: 'background-color 0.2s ease',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--sky-500)')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--sky-600)')}
-            >
-              <span>Enquire Now</span>
-              <ArrowRight size={16} />
-            </button>
-
-            <Link
-              to="/partner-with-us"
-              style={{
-                backgroundColor: 'transparent',
-                color: 'var(--white)',
-                padding: '14px 28px',
-                borderRadius: '4px',
-                fontSize: '0.9375rem',
-                fontWeight: 600,
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.4)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+                fontWeight: 700,
+                margin: '0 0 14px 0',
+                lineHeight: 1.18,
+                letterSpacing: '-0.015em',
               }}
             >
-              <span>Partner With Us</span>
-              <Building size={16} />
-            </Link>
+              {activePractice === 'recruitment'
+                ? 'Ready to Find the Right Talent?'
+                : 'Need a Tailored Solution?'}
+            </h2>
+
+            <p
+              style={{
+                fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
+                color: 'rgba(255, 255, 255, 0.9)',
+                margin: '0 0 32px 0',
+                lineHeight: 1.6,
+                fontWeight: 400,
+                maxWidth: '620px',
+              }}
+            >
+              {activePractice === 'recruitment'
+                ? "Let's connect your business with professionals who can make a difference."
+                : "Discuss your organization's workforce planning or payroll compliance requirements with a senior practice director."}
+            </p>
+
+            <div>
+              <Link
+                to="/partner-with-us"
+                className="btn-cta-pill"
+                style={{
+                  backgroundColor: 'var(--white)',
+                  color: '#004085',
+                  padding: '14px 34px',
+                  borderRadius: '9999px',
+                  fontSize: '1rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  boxShadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
+                  transition: 'all 0.25s ease',
+                }}
+              >
+                <span>Get in Touch</span>
+                <ArrowRight size={17} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -1271,8 +1060,284 @@ export default function Services({ onOpenConsultModal }) {
         servicesList={allServicesList}
       />
 
-      {/* Hover style injection */}
+      {/* Responsive & Hover style injection */}
       <style>{`
+        .kpi-strip-grid {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 14px;
+          margin-bottom: 56px;
+        }
+        @media (max-width: 1120px) {
+          .kpi-strip-grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+        @media (max-width: 768px) {
+          .kpi-strip-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 480px) {
+          .kpi-strip-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        .kpi-card-item:hover {
+          transform: translateY(-2px);
+          border-color: rgba(0, 102, 204, 0.35) !important;
+          box-shadow: 0 8px 16px -4px rgba(7, 20, 38, 0.08) !important;
+        }
+        .payroll-highlight-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px;
+          margin-bottom: 48px;
+        }
+        @media (max-width: 1024px) {
+          .payroll-highlight-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+        }
+        @media (max-width: 580px) {
+          .payroll-highlight-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+        .payroll-highlight-card:hover {
+          transform: translateY(-2px);
+          border-color: rgba(5, 150, 105, 0.4) !important;
+          box-shadow: 0 8px 16px -4px rgba(7, 20, 38, 0.08) !important;
+        }
+        .recruitment-card-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+          margin-bottom: 64px;
+        }
+        @media (max-width: 1060px) {
+          .recruitment-card-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 640px) {
+          .recruitment-card-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        .recruitment-service-card {
+          display: flex;
+          flex-direction: row;
+          background-color: var(--white);
+          border: 1px solid #E2E8F0;
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 6px 20px -6px rgba(7, 20, 38, 0.06);
+          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+        }
+        .recruitment-service-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(2, 132, 199, 0.45) !important;
+          box-shadow: 0 18px 36px -8px rgba(7, 20, 38, 0.12) !important;
+        }
+        .recruitment-service-card:hover .enquire-cta-link {
+          gap: 10px !important;
+          color: #0052cc !important;
+        }
+        .recruitment-card-img-wrap {
+          width: 38%;
+          min-width: 115px;
+          max-width: 150px;
+          position: relative;
+          overflow: hidden;
+          background-color: #f1f5f9;
+        }
+        .recruitment-card-img-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.35s ease;
+        }
+        .recruitment-service-card:hover .recruitment-card-img-wrap img {
+          transform: scale(1.05);
+        }
+        .recruitment-card-body {
+          flex: 1;
+          padding: 20px 18px;
+          display: flex;
+          flex-direction: column;
+          justifyContent: space-between;
+          min-width: 0;
+        }
+        @media (max-width: 440px) {
+          .recruitment-service-card {
+            flex-direction: column;
+          }
+          .recruitment-card-img-wrap {
+            width: 100%;
+            max-width: none;
+            height: 160px;
+          }
+        }
+        .payroll-card-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+          margin-bottom: 64px;
+        }
+        @media (max-width: 1060px) {
+          .payroll-card-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 640px) {
+          .payroll-card-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        .payroll-service-card {
+          display: flex;
+          flex-direction: row;
+          background-color: var(--white);
+          border: 1px solid #E2E8F0;
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 6px 20px -6px rgba(7, 20, 38, 0.06);
+          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+        }
+        .payroll-service-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(5, 150, 105, 0.45) !important;
+          box-shadow: 0 18px 36px -8px rgba(7, 20, 38, 0.12) !important;
+        }
+        .payroll-service-card:hover .payroll-enquire-cta-link {
+          gap: 10px !important;
+          color: #047857 !important;
+        }
+        .payroll-card-img-wrap {
+          width: 38%;
+          min-width: 115px;
+          max-width: 150px;
+          position: relative;
+          overflow: hidden;
+          background-color: #f1f5f9;
+        }
+        .payroll-card-img-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.35s ease;
+        }
+        .payroll-service-card:hover .payroll-card-img-wrap img {
+          transform: scale(1.05);
+        }
+        .payroll-card-body {
+          flex: 1;
+          padding: 20px 18px;
+          display: flex;
+          flex-direction: column;
+          justifyContent: space-between;
+          min-width: 0;
+        }
+        @media (max-width: 440px) {
+          .payroll-service-card {
+            flex-direction: column;
+          }
+          .payroll-card-img-wrap {
+            width: 100%;
+            max-width: none;
+            height: 160px;
+          }
+        }
+        .process-flow-grid {
+          display: flex;
+          align-items: flex-start;
+          justifyContent: space-between;
+          gap: 8px;
+          position: relative;
+        }
+        .process-step-item {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          min-width: 0;
+          padding: 0 4px;
+        }
+        .process-step-circle-outer {
+          width: 72px;
+          height: 72px;
+          border-radius: 50%;
+          background-color: rgba(0, 102, 204, 0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 18px;
+          transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        .process-step-item:hover .process-step-circle-outer {
+          transform: translateY(-3px);
+          background-color: rgba(0, 102, 204, 0.15);
+        }
+        .process-step-circle-inner {
+          width: 52px;
+          height: 52px;
+          border-radius: 50%;
+          background-color: #ffffff;
+          border: 1.5px solid rgba(0, 102, 204, 0.25);
+          box-shadow: 0 3px 8px rgba(0, 102, 204, 0.1);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .process-step-arrow {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding-top: 25px;
+          flex-shrink: 0;
+        }
+        .process-step-title {
+          font-family: var(--font-heading);
+          font-size: 1.05rem;
+          font-weight: 700;
+          color: var(--navy-900);
+          margin: 0 0 8px 0;
+          line-height: 1.3;
+        }
+        .process-step-desc {
+          font-size: 0.8125rem;
+          color: var(--ink);
+          line-height: 1.55;
+          margin: 0;
+        }
+        @media (max-width: 860px) {
+          .process-flow-grid {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px 16px;
+          }
+          .process-step-item {
+            flex: 0 0 calc(50% - 20px);
+          }
+          .process-step-arrow {
+            display: none;
+          }
+        }
+        @media (max-width: 480px) {
+          .process-step-item {
+            flex: 0 0 100%;
+          }
+        }
+        .btn-cta-pill:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+          background-color: #f8fafc !important;
+          color: #002d72 !important;
+        }
         .service-card-interactive:hover {
           transform: translateY(-4px);
           border-color: var(--sky-500) !important;

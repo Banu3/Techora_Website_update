@@ -80,8 +80,10 @@ function AppLayout() {
               <Route path="/careers/:slug/apply" element={<ApplyPage onOpenConsultModal={openConsultModal} />} />
               <Route path="/careers/:idOrSlug" element={<Careers onOpenConsultModal={openConsultModal} />} />
 
-              {/* Partner With Us */}
+              {/* Partner With Us / Contact */}
               <Route path="/partner-with-us" element={<PartnerWithUs onOpenConsultModal={openConsultModal} />} />
+              <Route path="/contact" element={<Navigate to="/partner-with-us" replace />} />
+              <Route path="/connect-with-us" element={<Navigate to="/partner-with-us" replace />} />
 
               {/* Privacy Policy */}
               <Route path="/privacy" element={<Privacy onOpenConsultModal={openConsultModal} />} />

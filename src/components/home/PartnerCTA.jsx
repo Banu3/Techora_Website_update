@@ -60,9 +60,9 @@ export default function PartnerCTA({ onOpenConsultModal }) {
           <SectionHeading
             variant="ornament"
             label="Corporate Partnership"
-            title="Let's Build a Stronger Business Partnership"
-            italicWord="Partnership"
-            subtitle="Whether you require executive search, comprehensive statutory payroll support, or strategic workforce consulting, TECHORA Consultant provides dedicated partner-level attention."
+            title="Let’s Build a Stronger Business Together"
+            italicWord="Together"
+            subtitle="Partner with Techora to unlock your organization’s potential through strategic recruitment and reliable payroll solutions. Let’s create lasting value, strengthen your workforce, and support your business growth."
             className="on-dark"
             style={{ color: 'white' }}
           />

@@ -30,11 +30,11 @@ export default function Footer() {
           ========================================================================= */}
       <div
         style={{
-          backgroundColor: 'var(--mist)',
+          background: 'linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)',
           color: 'var(--ink)',
           borderTop: '1px solid var(--line)',
-          paddingTop: '80px',
-          paddingBottom: '64px',
+          paddingTop: '88px',
+          paddingBottom: '72px',
         }}
         className="footer-light-section"
       >
@@ -115,11 +115,11 @@ export default function Footer() {
                   gap: '8px',
                   fontSize: '0.8125rem',
                   fontWeight: 600,
-                  color: 'var(--sky-600)',
-                  backgroundColor: 'var(--white)',
-                  padding: '6px 12px',
-                  borderRadius: '4px',
-                  border: '1px solid var(--line)',
+                  color: '#0369A1',
+                  backgroundColor: '#F0F9FF',
+                  padding: '7px 14px',
+                  borderRadius: '9999px',
+                  border: '1px solid #BAE6FD',
                 }}
               >
                 <Shield size={15} color="var(--sky-600)" />

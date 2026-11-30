@@ -2,28 +2,114 @@
  * ============================================================================
  * TECHORA CONSULTANT — INDUSTRIES CONTENT SPECIFICATION
  * ============================================================================
- * 
- * TODO LIST FOR CLIENT / STAKEHOLDER REVIEW:
- * 1. [ ] Confirm which specific industries TECHORA actively serves.
- *        To activate an industry, toggle its `enabled` property from `false` to `true`.
- * 2. [ ] Review the 6 candidate sector entries below:
- *        - Information Technology [Confirm: do we serve this industry?]
- *        - Manufacturing [Confirm: do we serve this industry?]
- *        - Healthcare [Confirm: do we serve this industry?]
- *        - Retail and E-commerce [Confirm: do we serve this industry?]
- *        - Logistics and Supply Chain [Confirm: do we serve this industry?]
- *        - Professional Services [Confirm: do we serve this industry?]
- * 3. [ ] Confirm workforce challenge statements for each enabled sector (must remain generic and non-promissory).
- * 4. [ ] Verify service mappings (Recruitment / Payroll) and concise explanations.
- * 5. [ ] Supply real client case photography if desired (do NOT invent logos or testimonials).
- * 
- * NOTE ON ACTIVATION:
- * By default, all candidate industries below have `enabled: false`.
- * If no industry is enabled, the landing page renders a graceful notice:
- * "Industry details are being finalized" along with a direct consultation CTA.
- * In development mode, append `?previewIndustries=1` to preview all 6 candidate layouts.
- * ============================================================================
  */
+
+export const expertiseSlides = [
+  {
+    id: 'it',
+    number: '01',
+    title: 'Information Technology',
+    subtitle: 'IT & ITES',
+    image: '/images/industries/industry-it.webp',
+    description: 'A deep understanding of evolving technology requirements enables us to support IT and ITES organizations with specialized talent acquisition. Our recruitment expertise covers software development, application programming, cloud computing, cybersecurity, networking, IT infrastructure, technical support, BPO and KPO operations.',
+  },
+  {
+    id: 'oil-gas',
+    number: '02',
+    title: 'Oil & Gas',
+    subtitle: 'Upstream, Midstream & Downstream',
+    image: '/images/industries/industry-oil-gas.jpg',
+    description: 'The oil and gas industry demands specialized technical expertise, operational knowledge and strict safety standards. We specialize in understanding these requirements and identifying experienced professionals across upstream, midstream and downstream operations, including drilling, production, maintenance, project management and HSE.',
+  },
+  {
+    id: 'engineering',
+    number: '03',
+    title: 'Engineering',
+    subtitle: 'Technical Engineering & Management',
+    image: '/images/industries/industry-engineering.jpg',
+    description: 'Engineering organizations require technically qualified professionals with industry-specific knowledge and practical experience. Our recruitment specialization covers civil, mechanical, electrical, electronics, structural and instrumentation engineering, along with project engineering and technical management.',
+  },
+  {
+    id: 'manufacturing',
+    number: '04',
+    title: 'Manufacturing',
+    subtitle: 'Production & Industrial Operations',
+    image: '/images/industries/industry-manufacturing.webp',
+    description: 'Understanding production environments and industrial workforce requirements is central to effective manufacturing recruitment. Our expertise spans production operations, quality control, plant maintenance, machine operations, assembly, industrial engineering and manufacturing management.',
+  },
+  {
+    id: 'banking-finance',
+    number: '05',
+    title: 'Banking & Finance',
+    subtitle: 'BFSI & Corporate Finance',
+    image: '/images/industries/industry-banking.jpg',
+    description: 'The financial sector requires professionals with strong analytical capabilities, financial knowledge and regulatory awareness. Our recruitment focus includes banking operations, accounting, auditing, financial analysis, taxation, insurance, compliance, risk management and corporate finance.',
+  },
+  {
+    id: 'automotive',
+    number: '06',
+    title: 'Automotive',
+    subtitle: 'Automobile Engineering & Components',
+    image: '/images/industries/industry-automotive.jpg',
+    description: 'The automotive sector requires a combination of engineering expertise, manufacturing capabilities and quality-driven operations. Our hiring specialization covers automobile engineering, production, assembly, quality assurance, maintenance, research and development, and automotive component manufacturing.',
+  },
+  {
+    id: 'construction-infrastructure',
+    number: '07',
+    title: 'Construction & Infrastructure',
+    subtitle: 'Infrastructure & Site Execution',
+    image: '/images/industries/industry-construction.jpg',
+    description: 'Successful infrastructure projects depend on skilled professionals, effective project execution and technical capabilities. We understand the hiring requirements of construction companies and infrastructure developers, with recruitment expertise across civil engineering, site management, project planning, quantity surveying, architecture and safety management.',
+  },
+  {
+    id: 'healthcare',
+    number: '08',
+    title: 'Healthcare',
+    subtitle: 'Healthcare & Pharmaceuticals',
+    image: '/images/industries/industry-healthcare.webp',
+    description: 'Healthcare and pharmaceutical organizations require qualified professionals with specialized knowledge and operational expertise. Our recruitment focus includes healthcare administration, pharmacy, laboratory operations, medical representatives, pharmaceutical production, quality assurance and regulatory affairs.',
+  },
+  {
+    id: 'logistics-supply-chain',
+    number: '09',
+    title: 'Logistics & Supply Chain',
+    subtitle: 'Warehouse, Freight & Distribution',
+    image: '/images/industries/industry-logistics.webp',
+    description: 'Efficient supply chain operations depend on workforce coordination, inventory management and logistics expertise. We specialize in identifying talent across warehouse operations, procurement, inventory control, transportation, distribution, dispatch management and supply chain planning.',
+  },
+  {
+    id: 'power-energy',
+    number: '10',
+    title: 'Power & Energy',
+    subtitle: 'Generation, Transmission & Maintenance',
+    image: '/images/industries/industry-power-energy.jpg',
+    description: 'The energy sector requires technically skilled professionals to support generation, transmission, distribution and maintenance operations. Our recruitment expertise includes electrical engineering, power plant operations, instrumentation, project execution, equipment maintenance and energy management.',
+  },
+  {
+    id: 'telecommunications',
+    number: '11',
+    title: 'Telecommunications',
+    subtitle: 'Telecommunication & Networking',
+    image: '/images/industries/industry-telecom.jpg',
+    description: 'Telecommunication organizations require professionals with expertise in communication technologies and network infrastructure. Our recruitment capabilities cover telecom engineering, RF engineering, fiber optics, network administration, field operations, installation and technical support.',
+  },
+  {
+    id: 'chemical-petrochemical',
+    number: '12',
+    title: 'Chemical & Petrochemical',
+    subtitle: 'Chemical Processing & Petrochemicals',
+    image: '/images/industries/industry-chemical.jpg',
+    description: 'Chemical and petrochemical operations demand specialized technical knowledge, process expertise and safety awareness. Our hiring focus includes chemical engineering, process engineering, plant operations, laboratory analysis, quality control, production and industrial safety.',
+  },
+  {
+    id: 'marine-shipping',
+    number: '13',
+    title: 'Marine & Shipping',
+    subtitle: 'Marine, Shipping & Offshore Operations',
+    image: '/images/industries/industry-marine.jpg',
+    description: 'Marine and shipping operations require technical expertise, operational efficiency and industry-specific experience. Our recruitment focus includes marine engineering, ship maintenance, port operations, offshore services, logistics coordination, technical supervision and safety management.',
+  },
+];
 
 export const industriesContent = {
   seo: {
@@ -49,209 +135,94 @@ export const industriesContent = {
   },
 
   intro: {
-    sectionNumber: '01',
-    label: 'Sector Engagement Model',
-    statement: 'Understanding operational dynamics before sourcing talent or structuring payroll.',
-    body: 'Corporate workforce requirements cannot be addressed through one-size-fits-all assumptions. Operating parameters, hiring lead times, shift models, and compliance baselines differ fundamentally between technology firms, industrial plants, and retail enterprises. TECHORA structures talent acquisition and payroll administration around verified sector parameters.',
-    sideNote: {
-      title: 'Practice Boundary',
-      content: 'We engage strictly within our validated functional capabilities—retained recruitment and administrative payroll operations. We do not make unverified claims of historical placements or past client rosters.',
-    },
+    sectionNumber: '',
+    label: '',
+    statement: 'Moves Businesses Forward',
+    body: 'We understand that every industry has its own challenges, opportunities, and talent requirements. With a focused approach to recruitment, we help organizations identify and connect with professionals who bring the right knowledge, experience, and capabilities to their respective industries.',
+    sideNote: null,
   },
 
-  // Candidate Industries List (all enabled: false by default per client instruction)
+  expertiseSlides,
+
+  // All 13 Industry Sectors available for direct consultation
   industries: [
     {
       slug: 'information-technology',
       name: 'Information Technology',
-      // [Confirm: do we serve this industry?] Set enabled to true once verified by stakeholder
-      enabled: false,
-      tagline: 'Enterprise Software, Infrastructure & Cloud Services',
-      composition: 'image-left', // layout variant (a)
-      overview: 'Technology firms face competitive pressure to identify specialized engineering talent, cloud architecture leaders, and technical management while managing distributed workforce payroll consistency.',
-      workforceChallenges: [
-        'High competition and rapid compensation benchmarks for specialized technical roles',
-        'Multi-region remote team structures requiring accurate compensation recording',
-        'Verification of functional technical credentials and practical domain aptitude',
-        'Balancing long-term engineering leadership retention with project-based surges',
-      ],
-      services: [
-        {
-          type: 'recruitment',
-          title: 'Specialized Technical Recruitment',
-          description: 'Targeted sourcing and competency evaluation for software engineering leads, cloud architects, and technology managers.',
-          link: '/services/recruitment',
-        },
-        {
-          type: 'payroll',
-          title: 'Remote Workforce Payroll Administration',
-          description: 'Standardized monthly compensation calculations and payout registers for distributed technical teams.',
-          link: '/services/payroll',
-        },
-      ],
-      image: '/images/industries/industry-it.webp',
-      imageAlt: 'Software engineering team collaborating on distributed systems architecture',
-      ctaLabel: 'Enquire About Information Technology',
+      enabled: true,
+      tagline: 'Enterprise Software, Cloud & ITES Operations',
+    },
+    {
+      slug: 'oil-and-gas',
+      name: 'Oil & Gas',
+      enabled: true,
+      tagline: 'Upstream, Midstream & Downstream Technical Operations',
+    },
+    {
+      slug: 'engineering',
+      name: 'Engineering',
+      enabled: true,
+      tagline: 'Civil, Mechanical, Electrical & Instrumentation',
     },
     {
       slug: 'manufacturing',
       name: 'Manufacturing',
-      // [Confirm: do we serve this industry?] Set enabled to true once verified by stakeholder
-      enabled: false,
-      tagline: 'Industrial Production, Engineering & Plant Operations',
-      composition: 'photo-band', // layout variant (b)
-      overview: 'Industrial organizations balance stringent operational safety requirements, shift schedules, and plant engineering leadership searches with high-volume hourly workforce administration.',
-      workforceChallenges: [
-        'Sourcing certified mechanical, chemical, and plant operations leadership',
-        'Managing rotating shift attendance records, overtime computations, and allowances',
-        'Ensuring compliance with client-provided internal plant compensation schedules',
-        'Maintaining continuity across multi-tier supervisory production hierarchies',
-      ],
-      services: [
-        {
-          type: 'recruitment',
-          title: 'Plant & Operational Recruitment',
-          description: 'Confidential sourcing for production directors, quality assurance managers, and manufacturing engineers.',
-          link: '/services/recruitment',
-        },
-        {
-          type: 'payroll',
-          title: 'Shift & Overtime Payroll Administration',
-          description: 'Systematic calculation of shift premiums, overtime hours, and verified plant attendance registers.',
-          link: '/services/payroll',
-        },
-      ],
-      image: '/images/industries/industry-manufacturing.webp',
-      imageAlt: 'Advanced industrial production facility and quality control monitoring',
-      ctaLabel: 'Enquire About Manufacturing',
+      enabled: true,
+      tagline: 'Production, Quality Control & Plant Maintenance',
+    },
+    {
+      slug: 'banking-and-finance',
+      name: 'Banking & Finance',
+      enabled: true,
+      tagline: 'BFSI, Risk Management & Corporate Governance',
+    },
+    {
+      slug: 'automotive',
+      name: 'Automotive',
+      enabled: true,
+      tagline: 'Automobile Engineering, R&D & Components',
+    },
+    {
+      slug: 'construction-and-infrastructure',
+      name: 'Construction & Infrastructure',
+      enabled: true,
+      tagline: 'Site Management, Project Execution & Quantity Surveying',
     },
     {
       slug: 'healthcare',
       name: 'Healthcare',
-      // [Confirm: do we serve this industry?] Set enabled to true once verified by stakeholder
-      enabled: false,
-      tagline: 'Healthcare Administration, Facilities & Clinical Support Services',
-      composition: 'split-minimal', // layout variant (c)
-      overview: 'Healthcare institutions require rigorous credential verification for administrative leaders and robust payroll accuracy across 24/7 on-call hospital operations.',
-      workforceChallenges: [
-        'Mandatory verification of medical credentials, licensing, and background checks',
-        'Round-the-clock shift rotations and variable duty incentive calculations',
-        'High documentation standards for employee compensation and attendance history',
-        'Retention challenges in specialized healthcare management positions',
-      ],
-      services: [
-        {
-          type: 'recruitment',
-          title: 'Healthcare Administrative Recruitment',
-          description: 'Rigorous vetting and placement of healthcare facility directors, administrative managers, and compliance heads.',
-          link: '/services/recruitment',
-        },
-        {
-          type: 'payroll',
-          title: 'Shift Differential Payroll Processing',
-          description: 'Accurate reconciliation of on-call duty allowances, night shifts, and verified facility timesheets.',
-          link: '/services/payroll',
-        },
-      ],
-      image: '/images/industries/industry-healthcare.webp',
-      imageAlt: 'Modern healthcare facility administration and patient care coordination center',
-      ctaLabel: 'Enquire About Healthcare',
-    },
-    {
-      slug: 'retail-and-ecommerce',
-      name: 'Retail and E-commerce',
-      // [Confirm: do we serve this industry?] Set enabled to true once verified by stakeholder
-      enabled: false,
-      tagline: 'Omnichannel Retail, Merchandising & Digital Commerce Platforms',
-      composition: 'image-left', // layout variant (a)
-      overview: 'Retailers face seasonal hiring spikes, high frontline turnover, and complex inventory management leadership mandates across physical and digital storefronts.',
-      workforceChallenges: [
-        'Rapid onboarding and volume sourcing during peak retail and holiday cycles',
-        'Frequent compensation adjustments for store incentives, commissions, and bonuses',
-        'Recruiting commercial leaders skilled in both store operations and e-commerce platforms',
-        'Consolidating multi-store payroll inputs into auditable central disbursements',
-      ],
-      services: [
-        {
-          type: 'recruitment',
-          title: 'Retail & E-commerce Executive Search',
-          description: 'Sourcing regional store directors, e-commerce growth leads, and procurement managers.',
-          link: '/services/recruitment',
-        },
-        {
-          type: 'payroll',
-          title: 'Incentive & Multi-Location Payroll',
-          description: 'Administrative processing of sales commissions, incentive payouts, and multi-branch salary registers.',
-          link: '/services/payroll',
-        },
-      ],
-      image: '/images/industries/industry-retail.webp',
-      imageAlt: 'Omnichannel fulfillment logistics and retail storefront operations',
-      ctaLabel: 'Enquire About Retail & E-commerce',
+      enabled: true,
+      tagline: 'Healthcare Administration, Pharmacy & Life Sciences',
     },
     {
       slug: 'logistics-and-supply-chain',
-      name: 'Logistics and Supply Chain',
-      // [Confirm: do we serve this industry?] Set enabled to true once verified by stakeholder
-      enabled: false,
-      tagline: 'Freight, Warehousing, Distribution & Fleet Management',
-      composition: 'photo-band', // layout variant (b)
-      overview: 'Supply chain networks depend on experienced distribution directors and timely compensation management for distributed warehouse and fleet personnel.',
-      workforceChallenges: [
-        'Sourcing experienced distribution, customs, and freight forwarding directorships',
-        'Managing distributed hub attendance records and mileage/trip allowances',
-        'High operational sensitivity to scheduling delays and workforce attrition',
-        'Standardizing multi-depot documentation into centralized payroll registers',
-      ],
-      services: [
-        {
-          type: 'recruitment',
-          title: 'Supply Chain Leadership Sourcing',
-          description: 'Confidential recruitment for warehouse heads, freight logistics managers, and supply chain directors.',
-          link: '/services/recruitment',
-        },
-        {
-          type: 'payroll',
-          title: 'Depot & Fleet Payroll Processing',
-          description: 'Collation of hub timesheets, variable trip allowances, and centralized compensation payout structuring.',
-          link: '/services/payroll',
-        },
-      ],
-      image: '/images/industries/industry-logistics.webp',
-      imageAlt: 'Global distribution hub and freight supply chain fleet coordination',
-      ctaLabel: 'Enquire About Logistics & Supply Chain',
+      name: 'Logistics & Supply Chain',
+      enabled: true,
+      tagline: 'Warehouse, Procurement, Fleet & Freight Logistics',
     },
     {
-      slug: 'professional-services',
-      name: 'Professional Services',
-      // [Confirm: do we serve this industry?] Set enabled to true once verified by stakeholder
-      enabled: false,
-      tagline: 'Consulting, Legal, Accounting & Institutional Advisory Practices',
-      composition: 'split-minimal', // layout variant (c)
-      overview: 'Professional advisory firms demand rigorous evaluation of technical credentials, billing efficiency, and partner-level discretion.',
-      workforceChallenges: [
-        'Attracting senior advisory professionals with proven practice development experience',
-        'Managing partner draw calculations, discretionary bonus allocations, and profit share models',
-        'Maintaining absolute confidentiality during lateral partner recruitment cycles',
-        'Strict audit and transparency expectations across all internal compensation records',
-      ],
-      services: [
-        {
-          type: 'recruitment',
-          title: 'Advisory & Partner Recruitment',
-          description: 'Discreet search and evaluation for senior consultants, practice leaders, and managing directors.',
-          link: '/services/recruitment',
-        },
-        {
-          type: 'payroll',
-          title: 'Executive Remuneration Administration',
-          description: 'Confidential handling of partner compensations, variable performance allocations, and executive registers.',
-          link: '/services/payroll',
-        },
-      ],
-      image: '/images/industries/industry-services.webp',
-      imageAlt: 'Senior corporate consultants conducting institutional advisory review',
-      ctaLabel: 'Enquire About Professional Services',
+      slug: 'power-and-energy',
+      name: 'Power & Energy',
+      enabled: true,
+      tagline: 'Generation, Transmission & Power Plant Maintenance',
+    },
+    {
+      slug: 'telecommunications',
+      name: 'Telecommunications',
+      enabled: true,
+      tagline: 'Communication Technologies & Network Infrastructure',
+    },
+    {
+      slug: 'chemical-and-petrochemical',
+      name: 'Chemical & Petrochemical',
+      enabled: true,
+      tagline: 'Process Engineering, Laboratory & Plant Operations',
+    },
+    {
+      slug: 'marine-and-shipping',
+      name: 'Marine & Shipping',
+      enabled: true,
+      tagline: 'Marine Engineering, Offshore Operations & Port Logistics',
     },
   ],
 

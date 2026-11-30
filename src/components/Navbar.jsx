@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronRight, Lock, Menu, X, ArrowRight, ShieldAlert } from 'lucide-react';
 import LockedNavItem from './navigation/LockedNavItem';
+import { features } from '../config/features';
 
 export default function Navbar({ onOpenConsultModal }) {
   const [scrolled, setScrolled] = useState(false);
@@ -24,9 +25,11 @@ export default function Navbar({ onOpenConsultModal }) {
   const navRef = useRef(null);
   const mobileDrawerRef = useRef(null);
   const closeTimeoutRef = useRef(null);
+  const lastEnterTimeRef = useRef(0);
 
-  // Smooth hover entry and exit with generous grace period
+  // Smooth hover entry and exit with grace period
   const handleDropdownEnter = (name) => {
+    lastEnterTimeRef.current = Date.now();
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
@@ -40,7 +43,21 @@ export default function Navbar({ onOpenConsultModal }) {
     }
     closeTimeoutRef.current = setTimeout(() => {
       setOpenDropdown(null);
-    }, 240); // 240ms grace period prevents menu from closing while mouse travels down
+    }, 220); // 220ms grace period prevents menu from closing while mouse travels down
+  };
+
+  // Safe click / touch toggle that prevents touch jitter
+  const handleDropdownToggle = (name, e) => {
+    e.stopPropagation();
+    // If mouseenter triggered within last 250ms (common on touchscreens), keep it open
+    if (Date.now() - lastEnterTimeRef.current < 250 && openDropdown === name) {
+      return;
+    }
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setOpenDropdown((prev) => (prev === name ? null : name));
   };
 
   useEffect(() => {
@@ -85,7 +102,7 @@ export default function Navbar({ onOpenConsultModal }) {
     setOpenDropdown(null);
   }, [location.pathname]);
 
-  // Click outside to close dropdowns
+  // Click / touch outside to close dropdowns
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
@@ -93,7 +110,11 @@ export default function Navbar({ onOpenConsultModal }) {
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, []);
 
   // Keyboard navigation (Esc to close)
@@ -144,7 +165,7 @@ export default function Navbar({ onOpenConsultModal }) {
     <>
       <header
         ref={navRef}
-        className={`main-navbar ${isNavyGlass ? 'nav-glass-navy' : 'nav-glass-scrolled'}`}
+        className={`main-navbar ${scrolled ? 'scrolled' : ''}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onFocus={() => setIsHovered(true)}
@@ -159,41 +180,38 @@ export default function Navbar({ onOpenConsultModal }) {
           left: 0,
           width: '100%',
           zIndex: 1000,
-          height: scrolled ? '72px' : 'var(--nav-height)',
+          height: 'var(--nav-height)',
           display: 'flex',
           alignItems: 'center',
           background: scrolled
-            ? 'linear-gradient(180deg, rgba(7, 20, 38, 0.90) 0%, rgba(5, 14, 26, 0.84) 100%)'
-            : 'linear-gradient(180deg, rgba(7, 20, 38, 0.72) 0%, rgba(7, 20, 38, 0.48) 100%)',
-          backdropFilter: 'blur(28px) saturate(210%)',
-          WebkitBackdropFilter: 'blur(28px) saturate(210%)',
-          borderBottom: scrolled
-            ? '1px solid rgba(47, 164, 231, 0.35)'
-            : '1px solid rgba(255, 255, 255, 0.14)',
+            ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.64) 100%)'
+            : 'linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.52) 100%)',
+          backdropFilter: 'blur(22px) saturate(190%)',
+          WebkitBackdropFilter: 'blur(22px) saturate(190%)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.65)',
           boxShadow: scrolled
-            ? '0 16px 45px -8px rgba(0, 0, 0, 0.65), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25)'
-            : '0 8px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18)',
+            ? '0 10px 30px -8px rgba(11, 31, 58, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85)'
+            : '0 6px 24px -4px rgba(11, 31, 58, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75)',
           transition:
-            'background 300ms ease, backdrop-filter 300ms ease, -webkit-backdrop-filter 300ms ease, border-color 300ms ease, box-shadow 300ms ease, height 300ms cubic-bezier(0.16, 1, 0.3, 1)',
+            'background 250ms ease, backdrop-filter 250ms ease, -webkit-backdrop-filter 250ms ease, box-shadow 250ms ease, height 300ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%' }}>
           {/* Logo: TECHORA wordmark */}
           <Link
             to="/"
             style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}
             aria-label="TECHORA Consultant Home"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span
                 style={{
                   fontFamily: 'var(--font-heading)',
-                  fontSize: '1.65rem',
+                  fontSize: '2rem',
                   fontWeight: 800,
                   letterSpacing: '0.02em',
-                  color: '#FFFFFF',
+                  color: '#0f172a',
                   lineHeight: 1,
-                  textShadow: '0 2px 10px rgba(0, 0, 0, 0.4)',
                 }}
               >
                 TECHORA
@@ -201,23 +219,23 @@ export default function Navbar({ onOpenConsultModal }) {
               <span
                 style={{
                   display: 'inline-block',
-                  width: '8px',
-                  height: '8px',
-                  backgroundColor: 'var(--sky-500)',
+                  width: '10px',
+                  height: '10px',
+                  backgroundColor: '#0066cc',
                   borderRadius: '2px',
-                  boxShadow: '0 0 10px rgba(47, 164, 231, 0.8)',
+                  boxShadow: '0 0 10px rgba(0, 102, 204, 0.5)',
                 }}
               />
             </div>
             <span
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: '0.72rem',
+                fontSize: '0.84rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
-                letterSpacing: '0.22em',
-                color: 'var(--sky-400)',
-                marginTop: '3px',
+                letterSpacing: '0.24em',
+                color: '#0066cc',
+                marginTop: '4px',
               }}
             >
               Consultant
@@ -226,7 +244,7 @@ export default function Navbar({ onOpenConsultModal }) {
 
           {/* Desktop Navigation */}
           <nav
-            style={{ display: 'none', alignItems: 'center', gap: '34px' }}
+            style={{ display: 'none', alignItems: 'center', gap: '38px', height: '100%' }}
             className="desktop-nav"
             aria-label="Main Navigation"
           >
@@ -240,111 +258,158 @@ export default function Navbar({ onOpenConsultModal }) {
 
             {/* Profile ▾ */}
             <div
-              style={{ position: 'relative' }}
+              style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center' }}
               onMouseEnter={() => handleDropdownEnter('profile')}
               onMouseLeave={handleDropdownLeave}
             >
               <button
                 type="button"
-                onClick={() => setOpenDropdown(openDropdown === 'profile' ? null : 'profile')}
+                onClick={(e) => handleDropdownToggle('profile', e)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setOpenDropdown(openDropdown === 'profile' ? null : 'profile');
+                    handleDropdownToggle('profile', e);
                   }
                 }}
-                className={`nav-link-item ${isCurrent('/profile') || isCurrent('/about-us') || openDropdown === 'profile' ? 'active' : ''}`}
+                className={`nav-link-item ${isCurrent('/profile') || isCurrent('/about-us') ? 'active' : ''} ${openDropdown === 'profile' ? 'menu-open' : ''}`}
                 aria-expanded={openDropdown === 'profile'}
                 aria-haspopup="true"
               >
-                Profile <ChevronDown size={15} style={{ transform: openDropdown === 'profile' ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }} />
+                Profile <ChevronDown size={17} style={{ transform: openDropdown === 'profile' ? 'rotate(180deg)' : 'none', transition: 'transform 0.22s ease' }} />
               </button>
 
-              {openDropdown === 'profile' && (
-                <div
-                  className="nav-dropdown-menu"
-                  onMouseEnter={() => handleDropdownEnter('profile')}
-                  onMouseLeave={handleDropdownLeave}
+              <div
+                className={`nav-dropdown-menu ${openDropdown === 'profile' ? 'dropdown-open' : ''}`}
+                onMouseEnter={() => handleDropdownEnter('profile')}
+                onMouseLeave={handleDropdownLeave}
+              >
+                <div className="dropdown-sky-bar" />
+                <Link
+                  to="/profile/about-us"
+                  onClick={() => setOpenDropdown(null)}
+                  className={`dropdown-item ${location.pathname.includes('about') ? 'active-dropdown-item' : ''}`}
                 >
-                  <div className="dropdown-sky-bar" />
-                  <Link 
-                    to="/profile/about-us" 
-                    className={`dropdown-item ${location.pathname.includes('about') ? 'active-dropdown-item' : ''}`}
-                  >
-                    <span className="dropdown-item-title">About Us</span>
-                    <ChevronRight size={14} className="dropdown-arrow" />
-                  </Link>
-                  <Link 
-                    to="/profile/our-legacy" 
+                  <span className="dropdown-item-title">About Us</span>
+                  <ChevronRight size={16} className="dropdown-arrow" />
+                </Link>
+                {features.legacyEnabled ? (
+                  <Link
+                    to="/profile/our-legacy"
+                    onClick={() => setOpenDropdown(null)}
                     className={`dropdown-item ${location.pathname.includes('legacy') ? 'active-dropdown-item' : ''}`}
                   >
                     <span className="dropdown-item-title">Our Legacy</span>
-                    <ChevronRight size={14} className="dropdown-arrow" />
+                    <ChevronRight size={16} className="dropdown-arrow" />
                   </Link>
-                  <Link 
-                    to="/profile/leadership" 
+                ) : (
+                  <div
+                    className="dropdown-item"
+                    style={{
+                      opacity: 0.7,
+                      cursor: 'not-allowed',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      pointerEvents: 'auto',
+                      backgroundColor: 'transparent',
+                    }}
+                    title="Our Legacy - This section is currently locked"
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span className="dropdown-item-title" style={{ color: '#64748b' }}>Our Legacy</span>
+                      <Lock size={13} color="#64748b" />
+                    </div>
+                    <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      Locked
+                    </span>
+                  </div>
+                )}
+                {features.leadershipEnabled ? (
+                  <Link
+                    to="/profile/leadership"
+                    onClick={() => setOpenDropdown(null)}
                     className={`dropdown-item ${location.pathname.includes('leadership') ? 'active-dropdown-item' : ''}`}
                   >
                     <span className="dropdown-item-title">Our Leadership Team</span>
-                    <ChevronRight size={14} className="dropdown-arrow" />
+                    <ChevronRight size={16} className="dropdown-arrow" />
                   </Link>
-                </div>
-              )}
+                ) : (
+                  <div
+                    className="dropdown-item"
+                    style={{
+                      opacity: 0.7,
+                      cursor: 'not-allowed',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      pointerEvents: 'auto',
+                      backgroundColor: 'transparent',
+                    }}
+                    title="Our Leadership Team - This section is currently locked"
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span className="dropdown-item-title" style={{ color: '#64748b' }}>Our Leadership Team</span>
+                      <Lock size={13} color="#64748b" />
+                    </div>
+                    <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      Locked
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Services ▾ */}
             <div
-              style={{ position: 'relative' }}
+              style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center' }}
               onMouseEnter={() => handleDropdownEnter('services')}
               onMouseLeave={handleDropdownLeave}
             >
               <button
                 type="button"
-                onClick={() => setOpenDropdown(openDropdown === 'services' ? null : 'services')}
+                onClick={(e) => handleDropdownToggle('services', e)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setOpenDropdown(openDropdown === 'services' ? null : 'services');
+                    handleDropdownToggle('services', e);
                   }
                 }}
-                className={`nav-link-item ${isCurrent('/services') || openDropdown === 'services' ? 'active' : ''}`}
+                className={`nav-link-item ${isCurrent('/services') ? 'active' : ''} ${openDropdown === 'services' ? 'menu-open' : ''}`}
                 aria-expanded={openDropdown === 'services'}
                 aria-haspopup="true"
               >
-                Services <ChevronDown size={15} style={{ transform: openDropdown === 'services' ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }} />
+                Services <ChevronDown size={17} style={{ transform: openDropdown === 'services' ? 'rotate(180deg)' : 'none', transition: 'transform 0.22s ease' }} />
               </button>
 
-              {openDropdown === 'services' && (
-                <div
-                  className="nav-dropdown-menu"
-                  onMouseEnter={() => handleDropdownEnter('services')}
-                  onMouseLeave={handleDropdownLeave}
+              <div
+                className={`nav-dropdown-menu ${openDropdown === 'services' ? 'dropdown-open' : ''}`}
+                onMouseEnter={() => handleDropdownEnter('services')}
+                onMouseLeave={handleDropdownLeave}
+              >
+                <div className="dropdown-sky-bar" />
+                <Link
+                  to="/services#recruitment"
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`dropdown-item ${location.pathname === '/services' && (location.hash === '#recruitment' || !location.hash) ? 'active-dropdown-item' : ''}`}
                 >
-                  <div className="dropdown-sky-bar" />
-                  <Link
-                    to="/services#recruitment"
-                    onClick={() => {
-                      setOpenDropdown(null);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`dropdown-item ${location.pathname === '/services' && (location.hash === '#recruitment' || !location.hash) ? 'active-dropdown-item' : ''}`}
-                  >
-                    <span className="dropdown-item-title">Recruitment</span>
-                    <ChevronRight size={14} className="dropdown-arrow" />
-                  </Link>
-                  <Link
-                    to="/services#payroll"
-                    onClick={() => {
-                      setOpenDropdown(null);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`dropdown-item ${location.pathname === '/services' && location.hash === '#payroll' ? 'active-dropdown-item' : ''}`}
-                  >
-                    <span className="dropdown-item-title">Payroll</span>
-                    <ChevronRight size={14} className="dropdown-arrow" />
-                  </Link>
-                </div>
-              )}
+                  <span className="dropdown-item-title">Recruitment</span>
+                  <ChevronRight size={16} className="dropdown-arrow" />
+                </Link>
+                <Link
+                  to="/services#payroll"
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`dropdown-item ${location.pathname === '/services' && location.hash === '#payroll' ? 'active-dropdown-item' : ''}`}
+                >
+                  <span className="dropdown-item-title">Payroll</span>
+                  <ChevronRight size={16} className="dropdown-arrow" />
+                </Link>
+              </div>
             </div>
 
             {/* Clients (Locked when features.clientsEnabled === false) */}
@@ -352,42 +417,41 @@ export default function Navbar({ onOpenConsultModal }) {
 
             {/* Expertise ▾ */}
             <div
-              style={{ position: 'relative' }}
+              style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center' }}
               onMouseEnter={() => handleDropdownEnter('expertise')}
               onMouseLeave={handleDropdownLeave}
             >
               <button
                 type="button"
-                onClick={() => setOpenDropdown(openDropdown === 'expertise' ? null : 'expertise')}
+                onClick={(e) => handleDropdownToggle('expertise', e)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setOpenDropdown(openDropdown === 'expertise' ? null : 'expertise');
+                    handleDropdownToggle('expertise', e);
                   }
                 }}
-                className={`nav-link-item ${isCurrent('/expertise') || openDropdown === 'expertise' ? 'active' : ''}`}
+                className={`nav-link-item ${isCurrent('/expertise') ? 'active' : ''} ${openDropdown === 'expertise' ? 'menu-open' : ''}`}
                 aria-expanded={openDropdown === 'expertise'}
                 aria-haspopup="true"
               >
-                Expertise <ChevronDown size={15} style={{ transform: openDropdown === 'expertise' ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }} />
+                Expertise <ChevronDown size={17} style={{ transform: openDropdown === 'expertise' ? 'rotate(180deg)' : 'none', transition: 'transform 0.22s ease' }} />
               </button>
 
-              {openDropdown === 'expertise' && (
-                <div
-                  className="nav-dropdown-menu"
-                  onMouseEnter={() => handleDropdownEnter('expertise')}
-                  onMouseLeave={handleDropdownLeave}
+              <div
+                className={`nav-dropdown-menu ${openDropdown === 'expertise' ? 'dropdown-open' : ''}`}
+                onMouseEnter={() => handleDropdownEnter('expertise')}
+                onMouseLeave={handleDropdownLeave}
+              >
+                <div className="dropdown-sky-bar" />
+                <Link
+                  to="/expertise/industries"
+                  onClick={() => setOpenDropdown(null)}
+                  className={`dropdown-item ${location.pathname.startsWith('/expertise/industries') ? 'active-dropdown-item' : ''}`}
                 >
-                  <div className="dropdown-sky-bar" />
-                  <Link
-                    to="/expertise/industries"
-                    className={`dropdown-item ${location.pathname.startsWith('/expertise/industries') ? 'active-dropdown-item' : ''}`}
-                  >
-                    <span className="dropdown-item-title">Industries</span>
-                    <ChevronRight size={14} className="dropdown-arrow" />
-                  </Link>
-                </div>
-              )}
+                  <span className="dropdown-item-title">Industries</span>
+                  <ChevronRight size={16} className="dropdown-arrow" />
+                </Link>
+              </div>
             </div>
 
             {/* Career Page */}
@@ -404,7 +468,7 @@ export default function Navbar({ onOpenConsultModal }) {
             <Link
               to="/partner-with-us"
               className="btn-nav-glass"
-              style={{ padding: '12px 24px', fontSize: '0.9375rem', fontWeight: 700 }}
+              style={{ padding: '13px 28px', fontSize: '1rem', fontWeight: 700 }}
             >
               Partner With Us
             </Link>
@@ -419,7 +483,10 @@ export default function Navbar({ onOpenConsultModal }) {
               alignItems: 'center',
               justifyContent: 'center',
               padding: '8px',
-              color: isNavyGlass ? '#FFFFFF' : 'var(--navy-900)',
+              color: '#0f172a',
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
               transition: 'color 250ms ease',
             }}
             className="mobile-nav-toggle"
@@ -497,28 +564,76 @@ export default function Navbar({ onOpenConsultModal }) {
                     >
                       About Us
                     </Link>
-                    <Link
-                      to="/profile/our-legacy"
-                      onClick={() => setMobileMenuOpen(false)}
-                      style={{
-                        color: location.pathname.includes('legacy') ? 'var(--sky-500)' : 'var(--ink-600)',
-                        fontWeight: location.pathname.includes('legacy') ? 700 : 500,
-                        fontSize: '0.95rem',
-                      }}
-                    >
-                      Our Legacy
-                    </Link>
-                    <Link
-                      to="/profile/leadership"
-                      onClick={() => setMobileMenuOpen(false)}
-                      style={{
-                        color: location.pathname.includes('leadership') ? 'var(--sky-500)' : 'var(--ink-600)',
-                        fontWeight: location.pathname.includes('leadership') ? 700 : 500,
-                        fontSize: '0.95rem',
-                      }}
-                    >
-                      Our Leadership Team
-                    </Link>
+                    {features.legacyEnabled ? (
+                      <Link
+                        to="/profile/our-legacy"
+                        onClick={() => setMobileMenuOpen(false)}
+                        style={{
+                          color: location.pathname.includes('legacy') ? 'var(--sky-500)' : 'var(--ink-600)',
+                          fontWeight: location.pathname.includes('legacy') ? 700 : 500,
+                          fontSize: '0.95rem',
+                        }}
+                      >
+                        Our Legacy
+                      </Link>
+                    ) : (
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          color: '#64748b',
+                          fontWeight: 500,
+                          fontSize: '0.95rem',
+                          opacity: 0.7,
+                          cursor: 'not-allowed',
+                          padding: '6px 0',
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                          <span>Our Legacy</span>
+                          <Lock size={13} color="#64748b" />
+                        </span>
+                        <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#94a3b8' }}>
+                          Locked
+                        </span>
+                      </div>
+                    )}
+                    {features.leadershipEnabled ? (
+                      <Link
+                        to="/profile/leadership"
+                        onClick={() => setMobileMenuOpen(false)}
+                        style={{
+                          color: location.pathname.includes('leadership') ? 'var(--sky-500)' : 'var(--ink-600)',
+                          fontWeight: location.pathname.includes('leadership') ? 700 : 500,
+                          fontSize: '0.95rem',
+                        }}
+                      >
+                        Our Leadership Team
+                      </Link>
+                    ) : (
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          color: '#64748b',
+                          fontWeight: 500,
+                          fontSize: '0.95rem',
+                          opacity: 0.7,
+                          cursor: 'not-allowed',
+                          padding: '6px 0',
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                          <span>Our Leadership Team</span>
+                          <Lock size={13} color="#64748b" />
+                        </span>
+                        <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#94a3b8' }}>
+                          Locked
+                        </span>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -733,6 +848,17 @@ export default function Navbar({ onOpenConsultModal }) {
             right: 0 !important;
             width: 100% !important;
             z-index: 1000 !important;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.52) 100%) !important;
+            backdrop-filter: blur(22px) saturate(190%) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.65) !important;
+            box-shadow: 0 6px 24px -4px rgba(11, 31, 58, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+          }
+          .main-navbar.scrolled {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.64) 100%) !important;
+            backdrop-filter: blur(24px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+            box-shadow: 0 10px 30px -8px rgba(11, 31, 58, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
           }
           @media (min-width: 992px) {
             .desktop-nav { display: flex !important; }
@@ -740,147 +866,183 @@ export default function Navbar({ onOpenConsultModal }) {
             .mobile-nav-toggle { display: none !important; }
           }
           .nav-link-item {
-            color: #FFFFFF !important;
-            transition: all 220ms ease;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+            position: relative;
+            color: #0f172a !important;
+            font-size: 1.08rem !important;
+            font-weight: 600 !important;
+            height: auto;
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 4px;
+            gap: 7px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 180ms ease;
+            text-shadow: none !important;
+            white-space: nowrap;
           }
-          .nav-link-item:hover, .nav-link-item:focus {
-            color: #38bdf8 !important;
+          .nav-link-item:hover,
+          .nav-link-item:focus,
+          .nav-link-item.menu-open {
+            color: #0066cc !important;
+          }
+          .nav-link-item::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #0066cc;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 99px;
+          }
+          .nav-link-item:hover::after {
+            transform: scaleX(1);
           }
           .nav-link-item.active {
-            color: #38bdf8 !important;
-            border-bottom: 2px solid #38bdf8;
-            padding-bottom: 2px;
+            color: #0066cc !important;
+            font-weight: 600 !important;
+            border-bottom: none !important;
+          }
+          .nav-link-item.active::after {
+            transform: scaleX(1) !important;
+            background-color: #0066cc !important;
           }
           .btn-nav-glass {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, rgba(47, 164, 231, 0.22) 0%, rgba(15, 127, 196, 0.35) 100%);
+            background: linear-gradient(135deg, #0284C7 0%, #0066CC 100%);
             color: #FFFFFF !important;
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
             font-family: var(--font-body);
             font-weight: 700;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 4px 16px rgba(15, 127, 196, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.98rem;
+            padding: 13px 28px;
+            box-shadow: 0 6px 18px rgba(0, 102, 204, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
             text-decoration: none;
           }
           .btn-nav-glass:hover {
-            background-color: #FFFFFF;
-            border-color: #FFFFFF;
-            color: var(--navy-950) !important;
+            background: linear-gradient(135deg, #0369A1 0%, #004DA3 100%);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #FFFFFF !important;
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 10px 24px rgba(0, 102, 204, 0.36);
           }
           .nav-dropdown-menu {
             position: absolute;
-            top: calc(100% + 4px);
+            top: 100%;
             left: 0;
-            min-width: 220px;
+            min-width: 250px;
             width: max-content;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(11, 31, 58, 0.08);
-            border-radius: 8px;
-            box-shadow: 0 20px 48px -6px rgba(7, 20, 38, 0.16), 0 0 0 1px rgba(7, 20, 38, 0.04);
-            padding: 8px 6px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(229, 231, 235, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 16px 36px -6px rgba(11, 31, 58, 0.12), 0 0 0 1px rgba(11, 31, 58, 0.04);
+            padding: 8px;
             z-index: 100;
-            animation: dropdownRise 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            transition: background 0.2s ease, box-shadow 0.2s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            pointer-events: none;
+            transition: opacity 180ms ease,
+                        transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+                        visibility 180ms ease;
+          }
+          .nav-dropdown-menu.dropdown-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
           }
           /* Invisible hover bridge: covers the gap completely so mouse never leaves hover zone */
           .nav-dropdown-menu::before {
             content: '';
             position: absolute;
-            top: -18px;
+            top: -16px;
             left: 0;
-            width: 100%;
-            height: 18px;
+            right: 0;
+            height: 16px;
             background: transparent;
-            pointer-events: auto;
           }
           .dropdown-sky-bar {
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--sky-500) 0%, var(--sky-600) 100%);
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
-            box-shadow: 0 2px 8px rgba(15, 127, 196, 0.35);
+            right: 0;
+            height: 3.5px;
+            background: linear-gradient(90deg, #0066cc 0%, #0284c7 100%);
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
           }
           .dropdown-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 9px 14px;
+            padding: 12px 16px;
             margin: 2px 0;
-            border-radius: 6px;
+            border-radius: 8px;
             text-decoration: none;
-            transition: all 0.18s ease;
+            opacity: 1;
+            background: transparent;
+            transform: none !important;
+            transition: background-color 160ms ease;
           }
           .dropdown-item:hover, .dropdown-item:focus {
-            background-color: rgba(15, 127, 196, 0.08);
+            background-color: rgba(0, 102, 204, 0.08);
             outline: none;
-            transform: translateX(3px);
+            transform: none !important;
           }
           .dropdown-item-title {
             font-family: var(--font-heading);
-            font-size: 0.9375rem;
+            font-size: 1rem;
             font-weight: 600;
-            color: var(--navy-900);
+            color: #0f172a;
             white-space: nowrap;
-            transition: color 0.15s ease;
+            transition: color 160ms ease;
           }
           .dropdown-item:hover .dropdown-item-title {
-            color: var(--sky-600);
+            color: #0066cc;
           }
           .dropdown-arrow {
-            color: var(--sky-600);
+            color: #0066cc;
             opacity: 0;
-            transform: translateX(-4px);
-            transition: all 0.18s ease;
+            transform: none !important;
+            transition: opacity 160ms ease;
             flex-shrink: 0;
-            margin-left: 16px;
+            margin-left: 14px;
           }
-          .dropdown-item:hover .dropdown-arrow {
+          .dropdown-item:hover .dropdown-arrow,
+          .active-dropdown-item .dropdown-arrow {
             opacity: 1;
-            transform: translateX(0);
           }
           .active-dropdown-item {
-            background-color: rgba(15, 127, 196, 0.06);
-            border-left: 3px solid var(--sky-600);
+            background-color: rgba(0, 102, 204, 0.06);
+            border-left: 3px solid #0066cc;
           }
           .active-dropdown-item .dropdown-item-title {
-            color: var(--sky-600);
-          }
-          /* Solid Fallback when backdrop-filter is unsupported */
-          @supports not (backdrop-filter: blur(14px)) {
-            .nav-glass-navy {
-              background-color: rgba(7, 20, 38, 0.95) !important;
-            }
-            .nav-glass-scrolled {
-              background-color: #FFFFFF !important;
-            }
-            .nav-dropdown-menu {
-              background-color: #FFFFFF !important;
-            }
-            .mobile-drawer-glass {
-              background-color: #FFFFFF !important;
-            }
-          }
-          @keyframes dropdownRise {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            color: #0066cc;
           }
           @keyframes drawerSlide {
             from { opacity: 0; transform: translateX(-10px); }
             to { opacity: 1; transform: translateX(0); }
+          }
+          @supports not (backdrop-filter: blur(14px)) {
+            .main-navbar {
+              background: #FFFFFF !important;
+            }
+            .nav-dropdown-menu {
+              background: #FFFFFF !important;
+            }
           }
         `}</style>
       </header>

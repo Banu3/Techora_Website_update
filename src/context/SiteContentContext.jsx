@@ -3,7 +3,18 @@ import { defaultSiteContent } from '../content/siteContentDefaults';
 
 const SiteContentContext = createContext(null);
 
-const STORAGE_KEY = 'techora_site_content_overrides_v1';
+const STORAGE_KEY = 'techora_site_content_overrides_v5';
+
+// Clear deprecated storage cache to ensure updated hero content immediately displays
+if (typeof window !== 'undefined') {
+  try {
+    Object.keys(localStorage).forEach((key) => {
+      if (key.startsWith('techora_site_content_overrides_')) {
+        if (key !== STORAGE_KEY) localStorage.removeItem(key);
+      }
+    });
+  } catch (e) {}
+}
 
 // Deep merge helper
 function deepMerge(target, source) {

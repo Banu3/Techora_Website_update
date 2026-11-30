@@ -19,7 +19,9 @@ import {
   Filter,
   CheckCheck,
   CreditCard,
-  Building
+  Building,
+  Target,
+  TrendingUp,
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -42,7 +44,9 @@ const ICON_MAP = {
   Filter,
   CheckCheck,
   CreditCard,
-  Building
+  Building,
+  Target,
+  TrendingUp,
 };
 
 export default function ServiceIcon({ name, size = 24, color = 'var(--sky-600)', className = '', style = {} }) {

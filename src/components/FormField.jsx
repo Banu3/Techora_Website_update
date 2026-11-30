@@ -16,14 +16,15 @@ export default function FormField({
 }) {
   const inputStyle = {
     width: '100%',
-    padding: '12px 16px',
+    padding: '13px 16px',
     fontSize: '0.9375rem',
     fontFamily: 'var(--font-body)',
     color: 'var(--navy-900)',
     backgroundColor: 'var(--white)',
-    border: error ? '1.5px solid #EF4444' : '1px solid var(--line)',
-    borderRadius: '3px',
+    border: error ? '1.5px solid #EF4444' : '1px solid #CBD5E1',
+    borderRadius: '8px',
     outline: 'none',
+    boxShadow: '0 1px 2px rgba(7, 20, 38, 0.03)',
     transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
   };
 

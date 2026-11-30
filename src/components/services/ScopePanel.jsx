@@ -22,7 +22,7 @@ export default function ScopePanel({
       }}
       aria-label="Service Scope and Boundaries"
     >
-      <div className="container" style={{ maxWidth: '1100px' }}>
+      <div className="container">
         {/* Header */}
         <div style={{ marginBottom: '44px', maxWidth: '820px' }}>
           <SectionLabel label={label} />

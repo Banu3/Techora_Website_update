@@ -19,39 +19,39 @@ export const defaultSiteContent = {
   home: {
     hero: {
       slide1: {
-        eyebrow: '01 • RETAINED EXECUTIVE SEARCH',
-        headlineMain: 'Talent',
-        headlineAccent: 'Acquisition',
-        description: 'Securing key professionals requires more than matching resumes; it demands deep sector intelligence, discreet relationship management, and an understanding of organizational culture.',
+        eyebrow: '01 • TALENT ACQUISITION & SEARCH',
+        headlineMain: 'Connecting the Right Talent',
+        headlineAccent: 'with the Right Opportunities.',
+        description: 'We specialize in identifying, attracting, and recruiting skilled professionals who align with your business goals. Our strategic approach helps organizations build high-performing teams and discover talent with the potential to lead and grow.',
         buttonText: 'Know More',
       },
       slide2: {
-        eyebrow: '02 • STATUTORY AUDIT & COMPLIANCE',
-        headlineMain: 'Payroll Solutions &',
-        headlineAccent: 'Statutory Governance',
-        description: 'Protecting enterprise reputation through disciplined payroll administration, tax withholdings, and statutory oversight. We support multi-jurisdictional teams with complete audit transparency.',
+        eyebrow: '02 • STATUTORY PAYROLL MANAGEMENT',
+        headlineMain: 'Payroll Excellence.',
+        headlineAccent: 'Powered by Precision.',
+        description: 'We deliver reliable payroll management solutions designed to ensure accurate salary processing, efficient administration, and confidential handling of employee information. Our structured approach helps businesses maintain payroll accuracy, support compliance requirements, and focus on their core operations.',
         buttonText: 'Know More',
       },
       slide3: {
-        eyebrow: '03 • INSTITUTIONAL ADVISORY',
-        headlineMain: 'Governance Precision',
-        headlineAccent: 'and Discretion',
-        description: 'To provide corporate leaders with dependable talent intelligence, rigorous compliance governance, and bespoke workforce advisory that drives measurable enterprise advancement.',
+        eyebrow: '03 • STRATEGIC TALENT ADVISORY',
+        headlineMain: 'Connecting the Right Talent',
+        headlineAccent: 'with the Right Opportunities.',
+        description: 'We specialize in identifying, attracting, and recruiting skilled professionals who align with your business goals. Our strategic approach helps organizations build high-performing teams and discover talent with the potential to lead and grow.',
         buttonText: 'Know More',
       },
       slide4: {
-        eyebrow: '04 • WORKFORCE INTELLIGENCE',
-        headlineMain: 'Strategic Workforce',
-        headlineAccent: 'Advisory',
-        description: 'Partner-led consultation, data-backed talent mapping, and direct integration with corporate compliance teams to achieve dependable operational outcomes across regulated sectors.',
+        eyebrow: '04 • CORPORATE PAYROLL GOVERNANCE',
+        headlineMain: 'Payroll Excellence.',
+        headlineAccent: 'Powered by Precision.',
+        description: 'We deliver reliable payroll management solutions designed to ensure accurate salary processing, efficient administration, and confidential handling of employee information. Our structured approach helps businesses maintain payroll accuracy, support compliance requirements, and focus on their core operations.',
         buttonText: 'Know More',
       },
     },
     welcome: {
-      eyebrow: 'ORGANISATIONAL PROFILE',
-      title: 'Connecting Business Growth with Talent and Compliance',
-      leadText: 'TECHORA Consultant operates at the intersection of leadership talent, institutional compliance, and operational governance.',
-      bodyText: 'We advise enterprise clients on structuring high-performance leadership teams and establishing airtight statutory payroll frameworks. With multi-decade advisory tenure in India and Southeast Asia, our partners provide retained discretion and institutional certainty.',
+      eyebrow: 'Welcome to Techora',
+      title: 'Connecting Talent. Enabling Business Excellence.',
+      leadText: 'Connecting Talent. Enabling Business Excellence.',
+      bodyText: 'At Techora, we empower businesses through strategic recruitment solutions that connect organizations with skilled professionals and future leaders. Complementing our recruitment expertise, we deliver reliable payroll management services focused on accuracy, efficiency, and confidentiality. Our commitment is to help businesses build stronger teams, streamline workforce operations, and achieve sustainable growth.',
       stat1Number: '98.4%',
       stat1Label: 'Statutory Compliance & Audit Success Rate',
       stat2Number: '1,200+',
@@ -162,9 +162,9 @@ export const defaultSiteContent = {
 
   careers: {
     hero: {
-      eyebrow: 'CAREERS AT TECHORA',
-      title: 'Open Positions & Professional Appointments',
-      subtitle: 'Join an established consulting team advising corporate enterprises on leadership recruitment, workforce planning, and statutory payroll governance.',
+      eyebrow: '',
+      title: 'Shape Your Potential. Become a Leader of Tomorrow.',
+      subtitle: '',
     },
     commitments: {
       eyebrow: 'THE TECHORA ADVANTAGE',
@@ -175,9 +175,9 @@ export const defaultSiteContent = {
 
   partner: {
     hero: {
-      eyebrow: 'PRACTICE PARTNERSHIP',
-      title: 'Partner with TECHORA Consulting Practice',
-      subtitle: 'Collaborate with an institutional advisory network on joint mandates, practice expansion, and corporate client engagements.',
+      eyebrow: '',
+      title: 'Empowering Businesses with the Right Talent.',
+      subtitle: "The leader you hire today determines the organisation you become tomorrow. Let's make sure you get it right.",
     },
   },
 };

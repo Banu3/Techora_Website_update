@@ -289,7 +289,7 @@ export default function EnquiryModal({ isOpen, onClose, preselectedService = '',
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Arun Kumar"
+                  placeholder="e.g. Kishore"
                   value={formData.name}
                   onChange={handleChange('name')}
                   style={{

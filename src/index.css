@@ -1,9 +1,99 @@
 /* ==========================================================================
-   TECHORA CONSULTANT — DESIGN SYSTEM & TOKENS (Part 9 Restyle - Live)
+   TECHORA CONSULTANT — DESIGN SYSTEM & TOKENS
+   Typography: GT Ultra Median (Lloyds Modern Typeface)
    Palette: White #FFFFFF, Mist #F1F5F9, Navy-950 #071426, Navy-900 #0B1F3A,
             Navy-800 #12305A, Sky-500 #2FA4E7, Sky-600 #0F7FC4, Line #D9E2EC, Ink #334155
-   Typography: Source Serif 4 (Headings) + Plus Jakarta Sans (Body & UI)
    ========================================================================== */
+
+/* Self-Hosted Fonts: GT Ultra Median (Lloyds Primary Brand Typeface) */
+@font-face {
+  font-family: 'GT Ultra Median';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: local('GT Ultra Median Light'), local('GTUltraMedian-Light'), url('/fonts/gt-ultra-median-light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GT Ultra Median';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('GT Ultra Median Regular'), local('GTUltraMedian-Regular'), url('/fonts/gt-ultra-median-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GT Ultra Median';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local('GT Ultra Median Regular'), local('GTUltraMedian-Regular'), url('/fonts/gt-ultra-median-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GT Ultra Median';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('GT Ultra Median Bold'), local('GTUltraMedian-Bold'), url('/fonts/gt-ultra-median-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GT Ultra Median';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('GT Ultra Median Bold'), local('GTUltraMedian-Bold'), url('/fonts/gt-ultra-median-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GT Ultra Median';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: local('GT Ultra Median Bold'), local('GTUltraMedian-Bold'), url('/fonts/gt-ultra-median-bold.ttf') format('truetype');
+}
+
+/* Font Family Aliases for Compatibility */
+@font-face {
+  font-family: 'GT Ultra';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: local('GT Ultra Median Light'), local('GTUltraMedian-Light'), url('/fonts/gt-ultra-median-light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GT Ultra';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: local('GT Ultra Median Regular'), local('GTUltraMedian-Regular'), url('/fonts/gt-ultra-median-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GT Ultra';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: local('GT Ultra Median Bold'), local('GTUltraMedian-Bold'), url('/fonts/gt-ultra-median-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'LBG-Regular';
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: local('GT Ultra Median Regular'), local('GTUltraMedian-Regular'), url('/fonts/gt-ultra-median-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'LBG-Bold';
+  font-style: normal;
+  font-weight: bold;
+  font-display: swap;
+  src: local('GT Ultra Median Bold'), local('GTUltraMedian-Bold'), url('/fonts/gt-ultra-median-bold.ttf') format('truetype');
+}
 
 /* Self-Hosted Fonts: Fraunces (Variable, Latin subset) */
 @font-face {
@@ -90,9 +180,11 @@
   --space-18: 72px;
   --space-28: 112px;
 
-  /* Typography Scales */
-  --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography Scales — GT Ultra Median (Lloyds Modern Typeface) */
+  --font-heading: 'GT Ultra Median', 'GT Ultra', 'LBG-Bold', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'GT Ultra Median', 'GT Ultra', 'LBG-Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'GT Ultra Median', 'GT Ultra', 'LBG-Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
 
   --fs-hero: clamp(2.6rem, 5.2vw, 4.75rem);
   --lh-hero: 1.12;
@@ -111,15 +203,48 @@
   --fs-label: 0.75rem;
   --ls-label: 0.12em;
 
-  --fs-button: 0.9375rem;
+  --fs-button: 1rem;
   --fs-nav: 1.05rem;
 
-  --site-max-width: 1320px;
-  --nav-height: 94px;
+  --site-max-width: 100%;
+  --nav-height: 112px;
 
   /* Motion */
   --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: 280ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Executive Elevation & Surface Tokens */
+  --surface-soft: #F8FAFC;
+  --line-soft: #E2E8F0;
+  --shadow-xs: 0 1px 2px rgba(7, 20, 38, 0.04);
+  --shadow-sm: 0 4px 14px -2px rgba(7, 20, 38, 0.06);
+  --shadow-md: 0 12px 30px -6px rgba(7, 20, 38, 0.10);
+  --shadow-lg: 0 24px 48px -12px rgba(7, 20, 38, 0.16);
+}
+
+::selection {
+  background: rgba(2, 132, 199, 0.18);
+  color: var(--navy-950);
+}
+
+/* Minimalist Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+  border: 2px solid #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
 
 *, *::before, *::after {
@@ -157,6 +282,20 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  font-family: var(--font-body);
+}
+
+/* Universal Typography Inheritance: Forms, Buttons, Inputs */
+button,
+input,
+optgroup,
+select,
+textarea,
+label,
+table,
+th,
+td {
+  font-family: var(--font-body) !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -170,7 +309,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 em, h2 em, h3 em, .heading-italic-accent {
-  font-style: italic;
+  font-style: normal;
   font-family: var(--font-heading);
   color: var(--sky-600);
   font-weight: inherit;
@@ -183,6 +322,16 @@ h1 em, h2 em, h3 em, .heading-italic-accent {
 p {
   max-width: var(--body-max-width);
   text-wrap: pretty;
+  font-family: var(--font-body);
+}
+
+[style*="text-align: center"] p,
+[style*="textAlign: 'center'"] p,
+.text-center p,
+.container[style*="text-align: center"] p,
+.container[style*="textAlign: 'center'"] p {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 a {
@@ -199,7 +348,7 @@ img {
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-body) !important;
   cursor: pointer;
   border: none;
   background: none;
@@ -210,19 +359,26 @@ button {
   outline-offset: 3px;
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14) !important;
+}
+
 .container {
   width: 100%;
   max-width: var(--site-max-width);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 32px;
-  padding-right: 32px;
+  padding-left: clamp(14px, 1.8vw, 28px);
+  padding-right: clamp(14px, 1.8vw, 28px);
 }
 
 @media (max-width: 768px) {
   .container {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 14px;
+    padding-right: 14px;
   }
 }
 
@@ -232,12 +388,22 @@ button {
   font-family: var(--font-body);
   font-size: var(--fs-nav);
   font-weight: 600;
-  color: var(--navy-900);
-  padding: 10px 0;
+  color: #0f172a;
+  padding: 8px 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   letter-spacing: 0.01em;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.nav-link-item:hover,
+.nav-link-item:focus {
+  color: #0066cc;
 }
 
 .nav-link-item::after {
@@ -246,11 +412,12 @@ button {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 2px;
-  background-color: var(--sky-600);
+  height: 3px;
+  background-color: #0066cc;
   transform: scaleX(0);
-  transform-origin: left;
+  transform-origin: center;
   transition: transform var(--transition-smooth);
+  border-radius: 2px;
 }
 
 .nav-link-item:hover::after,
@@ -258,32 +425,39 @@ button {
   transform: scaleX(1);
 }
 
-/* Primary Navy Button (Cap radius at 4px) */
+.nav-link-item.active {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Primary Navy Button */
 .btn-navy {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background-color: var(--navy-900);
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
   color: var(--white);
   font-family: var(--font-body);
   font-size: var(--fs-button);
   font-weight: 600;
   letter-spacing: 0.01em;
-  padding: 12px 24px;
-  border-radius: 4px;
-  border: 1px solid var(--navy-900);
+  padding: 12px 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   min-height: 48px;
   cursor: pointer;
+  box-shadow: 0 4px 12px -2px rgba(11, 31, 58, 0.18);
   transition: all var(--transition-smooth);
   text-decoration: none;
 }
 
 .btn-navy:hover {
-  background-color: var(--navy-800);
-  border-color: var(--navy-800);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.15);
+  background: linear-gradient(135deg, #0284C7 0%, #0F7FC4 100%);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.35);
 }
 
 /* Outline Navy Button */
@@ -297,8 +471,8 @@ button {
   font-family: var(--font-body);
   font-size: var(--fs-button);
   font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 4px;
+  padding: 12px 26px;
+  border-radius: 8px;
   border: 1.5px solid var(--navy-900);
   min-height: 48px;
   cursor: pointer;
@@ -307,9 +481,11 @@ button {
 }
 
 .btn-navy-outline:hover {
-  background-color: var(--mist);
-  color: var(--navy-800);
-  border-color: var(--navy-800);
+  background-color: var(--navy-900);
+  color: var(--white);
+  border-color: var(--navy-900);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(11, 31, 58, 0.18);
 }
 
 /* White Filled Button with Navy Text */
@@ -323,18 +499,21 @@ button {
   font-family: var(--font-body);
   font-size: var(--fs-button);
   font-weight: 700;
-  padding: 14px 28px;
-  border-radius: 4px;
+  padding: 14px 30px;
+  border-radius: 8px;
   border: 1px solid var(--white);
   min-height: 48px;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
   transition: all var(--transition-smooth);
   text-decoration: none;
 }
 
 .btn-white-filled:hover {
-  background-color: var(--mist);
-  transform: translateY(-1px);
+  background-color: #F0F9FF;
+  color: #0284C7;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
 }
 
 /* Eyebrow Label: Small uppercase Plus Jakarta Sans, 0.12em tracking in sky-600 */
@@ -759,23 +938,25 @@ button {
   box-shadow: 0 14px 34px rgba(15, 127, 196, 0.5);
 }
 
-/* Floating Square Back-to-Top Button */
+/* Floating Rounded Back-to-Top Button */
 .back-to-top-btn {
   position: fixed;
   bottom: 28px;
   right: 28px;
   z-index: 999;
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
-  background-color: var(--navy-900);
-  border: 1px solid var(--navy-800);
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: rgba(11, 31, 58, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.3);
   color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(7, 20, 38, 0.25);
+  box-shadow: 0 10px 26px rgba(7, 20, 38, 0.28);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   opacity: 0;
   visibility: hidden;
@@ -859,3 +1040,26 @@ button {
   }
 }
 
+/* Our Values Section (Matching Lloyds Reference) */
+.our-values-section {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .our-values-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 640px) {
+  .our-values-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .our-values-grid {
+    grid-template-columns: 1fr !important;
+    gap: 36px 0 !important;
+  }
+}

@@ -21,20 +21,20 @@ export const recruitmentContent = {
     openGraph: {
       title: 'Recruitment & Talent Sourcing Services | TECHORA Consultant',
       description: 'Structured recruitment solutions matching verified expertise to specialized business needs.',
-      image: 'https://techora.consulting/images/services/recruitment-hero.webp',
+      image: 'https://techora.consulting/images/services/recruitment-subpage-real.jpg',
       type: 'website'
     }
   },
 
   hero: {
     eyebrow: 'Workforce Advisory & Talent Acquisition',
-    h1: 'The Right Talent. The Right Opportunity.',
-    supportingText: 'Recruitment support designed around your business and workforce requirements.',
+    h1: 'Beyond Hiring. Shaping Future Leaders.',
+    supportingText: 'We go beyond filling positions to identify quality professionals with the skills, experience, and leadership potential to drive business growth.',
     primaryCtaText: 'Discuss Your Hiring Needs',
     primaryCtaLink: '#contact-section',
     secondaryCtaText: 'See how we work',
     secondaryCtaLink: '#how-we-work',
-    image: '/images/services/recruitment-hero.webp',
+    image: '/images/services/recruitment-subpage-real.jpg',
     imageAlt: 'Recruitment advisors and corporate stakeholders in strategic talent consultation'
   },
 
@@ -59,7 +59,7 @@ export const recruitmentContent = {
       'Evaluation of prerequisite technical credentials, licenses, or specialized experience',
       'Definition of organizational team context and leadership interfaces'
     ],
-    image: '/images/services/recruitment-requirements.webp',
+    image: '/images/services/recruitment-requirements-real.jpg',
     imageAlt: 'Senior consultant reviewing candidate specification matrices and organizational requirements'
   },
 
@@ -73,7 +73,7 @@ export const recruitmentContent = {
       'Targeted talent mapping across relevant industry sectors',
       'Multi-channel professional database query protocols'
     ],
-    image: '/images/services/recruitment-sourcing.webp',
+    image: '/images/services/recruitment-sourcing-real.jpg',
     imageAlt: 'Recruitment specialists conducting market mapping and candidate sourcing analysis'
   },
 
@@ -99,7 +99,7 @@ export const recruitmentContent = {
     label: 'Interview Coordination',
     heading: 'Seamless logistics bridging employer schedules and candidate availability.',
     description: 'TECHORA manages interview scheduling, briefing packages, stakeholder coordination, and post-session feedback loops to maintain momentum and ensure professional candidate experiences.',
-    image: '/images/services/recruitment-interview-band.webp',
+    image: '/images/services/recruitment-interview-band-real.jpg',
     imageAlt: 'Modern corporate boardroom prepared for executive interview consultation',
     highlights: [
       'Structured interview scheduling across multiple management interviewers',

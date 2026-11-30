@@ -19,7 +19,7 @@ export default function CTASection({
         padding: '88px 0',
       }}
     >
-      <div className="container" style={{ textAlign: 'left', maxWidth: '960px' }}>
+      <div className="container" style={{ textAlign: 'left' }}>
         {eyebrow && (
           <div className="eyebrow-label" style={{ marginBottom: '12px' }}>
             {eyebrow}

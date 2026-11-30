@@ -145,11 +145,11 @@ export default function LockedNavItem({ isMobile = false, onCloseMobile, isDark 
           gap: '6px',
           background: 'none',
           border: 'none',
-          padding: '8px 0',
+          padding: '38px 0',
           fontFamily: 'var(--font-body)',
-          fontSize: 'var(--fs-nav)',
+          fontSize: '1.08rem',
           fontWeight: 600,
-          color: isDark ? 'rgba(255, 255, 255, 0.72)' : 'var(--ink-600)',
+          color: '#475569',
           opacity: 0.85,
           cursor: 'not-allowed',
           textDecoration: 'none',
@@ -157,7 +157,7 @@ export default function LockedNavItem({ isMobile = false, onCloseMobile, isDark 
         }}
       >
         <span>Clients</span>
-        <Lock size={13} color={isDark ? 'rgba(255, 255, 255, 0.72)' : 'var(--ink-600)'} aria-hidden="true" />
+        <Lock size={15} color="#475569" aria-hidden="true" />
         <span style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0,0,0,0)' }}>
           Clients, locked, section being prepared
         </span>
