@@ -146,6 +146,24 @@ export default function Privacy({ onOpenConsultModal }) {
                     Compliance Desk: {contactConfig.privacyEmail}
                   </div>
                 </article>
+
+                <article id="terms">
+                  <h2 style={{ fontSize: '1.4rem', color: 'var(--navy-900)', marginBottom: '14px' }}>
+                    6. Terms &amp; Conditions
+                  </h2>
+                  <p style={{ fontSize: '0.9375rem', color: 'var(--body-text)', lineHeight: 1.7, marginBottom: '12px' }}>
+                    Use of this portal and all submitted corporate mandates or candidate enquiries are subject to TECHORA Consultant&apos;s institutional advisory engagement protocols, accuracy of submitted credentials, and applicable statutory jurisdiction.
+                  </p>
+                </article>
+
+                <article id="cookies">
+                  <h2 style={{ fontSize: '1.4rem', color: 'var(--navy-900)', marginBottom: '14px' }}>
+                    7. Cookie Policy
+                  </h2>
+                  <p style={{ fontSize: '0.9375rem', color: 'var(--body-text)', lineHeight: 1.7, marginBottom: '12px' }}>
+                    This portal uses strictly essential browser session storage for navigation continuity and security verification. No third-party advertising trackers or behavioral profiling cookies are deployed.
+                  </p>
+                </article>
               </div>
             </div>
 

@@ -10,10 +10,10 @@ export const contactConfig = {
   phoneDisplay: '+91 (0) 22 4900 8800',
   phoneE164: '+912249008800',
   headquarters: {
-    line1: 'Nariman Point Corporate Tower, Level 14',
-    city: 'Mumbai',
-    region: 'Maharashtra',
-    postalCode: '400021',
+    line1: 'Chennai Corporate Practice',
+    city: 'Chennai',
+    region: 'Tamil Nadu',
+    postalCode: '600001',
     country: 'India',
   },
   operatingHubs: [

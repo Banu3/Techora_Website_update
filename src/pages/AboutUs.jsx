@@ -5,7 +5,6 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import PageHeader from '../components/PageHeader';
 import ValueList from '../components/profile/ValueList';
 import PhotoBand from '../components/profile/PhotoBand';
-import CTASection from '../components/CTASection';
 import { aboutContent } from '../content/aboutContent';
 import { useSiteContent } from '../context/SiteContentContext';
 
@@ -612,20 +611,6 @@ export default function AboutUs({ onOpenConsultModal }) {
           steps={aboutContent.approach.steps}
         />
       )}
-
-      {/* CTA Section */}
-      <CTASection
-        title="Ready to Strengthen Your Leadership or Workforce Operations?"
-        subtitle="Consult directly with TECHORA's practice directors for confidential executive talent mapping or statutory payroll governance."
-        primaryAction={{
-          label: 'Request Consultation',
-          onClick: onOpenConsultModal,
-        }}
-        secondaryAction={{
-          label: 'Explore Our Services',
-          href: '/services/recruitment',
-        }}
-      />
 
       <style>{`
         .btn-request-consult-orange:hover {

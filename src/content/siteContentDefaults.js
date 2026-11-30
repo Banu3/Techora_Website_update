@@ -9,7 +9,7 @@ export const defaultSiteContent = {
     phone: '+91 22 4978 2000',
     email: 'mandates@techora.consulting',
     supportEmail: 'contact@techora.consulting',
-    address: 'One International Center, Tower 3, Senapati Bapat Marg, Elphinstone Road, Mumbai, Maharashtra 400013, India',
+    address: 'Tamil Nadu, India',
     workingHours: 'Monday – Friday: 9:00 AM – 6:30 PM IST',
     copyright: '© 2026 TECHORA Consultant. All institutional rights reserved.',
     footerDisclaimer: 'TECHORA Consultant operates as an independent retained executive search and statutory payroll advisory enterprise. All candidate records and client mandates are managed under strict institutional confidentiality and ISO 27001 data governance standards.',
