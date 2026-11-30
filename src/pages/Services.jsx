@@ -27,22 +27,107 @@ import ServiceIcon from '../components/ServiceIcon';
 import EnquiryModal from '../components/EnquiryModal';
 
 const RECRUITMENT_IMAGES = {
-  'permanent-recruitment': '/images/services/srv-permanent-recruitment.webp',
-  'temp-contract-staffing': '/images/services/srv-temp-staffing.webp',
-  'leadership-hiring': '/images/services/srv-leadership-hiring.webp',
-  'niche-talent-acquisition': '/images/services/srv-niche-talent.webp',
-  'lateral-hiring': '/images/services/srv-lateral-hiring.webp',
-  'recruitment-process-outsourcing': '/images/services/srv-rpo.webp',
+  'permanent-recruitment': '/images/services/executive-talent.webp',
+  'temp-contract-staffing': '/images/services/srv-rec-2-real.jpg',
+  'bulk-hiring': '/images/services/workforce-advisory.webp',
+  'executive-search': '/images/services/srv-rec-3-real.jpg',
+  'leadership-hiring': '/images/services/srv-rec-3-real.jpg',
+  'campus-recruitment': '/images/services/srv-rec-6-real.jpg',
+  'candidate-sourcing': '/images/services/recruitment-sourcing-real.jpg',
+  'niche-talent-acquisition': '/images/services/srv-rec-4-real.jpg',
+  'lateral-hiring': '/images/services/srv-rec-5-real.jpg',
+  'interview-scheduling': '/images/services/recruitment-interview-band-real.jpg',
+  'recruitment-process-outsourcing': '/images/services/srv-rec-1-real.jpg',
 };
 
+const RECRUITMENT_PHOTO_POOL = [
+  '/images/services/executive-talent.webp',
+  '/images/services/srv-rec-2-real.jpg',
+  '/images/services/workforce-advisory.webp',
+  '/images/services/srv-rec-3-real.jpg',
+  '/images/services/srv-rec-6-real.jpg',
+  '/images/services/recruitment-sourcing-real.jpg',
+  '/images/services/recruitment-interview-band-real.jpg',
+  '/images/services/srv-rec-4-real.jpg',
+  '/images/services/srv-rec-5-real.jpg',
+  '/images/services/srv-rec-1-real.jpg',
+  '/images/services/recruitment-subpage-real.jpg',
+  '/images/services/recruitment-requirements-real.jpg',
+];
+
 const PAYROLL_IMAGES = {
-  'payroll-processing': '/images/services/srv-payroll-processing.webp',
-  'salary-disbursement': '/images/services/srv-salary-disbursement.webp',
-  'attendance-leave': '/images/services/srv-attendance-leave.webp',
-  'pf-esi-support': '/images/services/srv-pf-esi-support.webp',
-  'payroll-reports': '/images/services/srv-payroll-reports.webp',
-  'full-final-settlement': '/images/services/srv-full-final-settlement.webp',
+  'payroll-processing': '/images/services/payroll-hero-real.jpg',
+  'salary-disbursement': '/images/services/payroll-governance.webp',
+  'payslip-generation': '/images/services/srv-pay-1-real.jpg',
+  'attendance-leave': '/images/services/payroll-subpage-real.jpg',
+  'pf-esi-support': '/images/services/srv-pay-4-real.jpg',
+  'payroll-reports': '/images/services/srv-pay-5-real.jpg',
+  'full-final-settlement': '/images/services/srv-pay-6-real.jpg',
 };
+
+const PAYROLL_PHOTO_POOL = [
+  '/images/services/payroll-hero-real.jpg',
+  '/images/services/payroll-governance.webp',
+  '/images/services/srv-pay-1-real.jpg',
+  '/images/services/payroll-subpage-real.jpg',
+  '/images/services/srv-pay-4-real.jpg',
+  '/images/services/srv-pay-5-real.jpg',
+  '/images/services/srv-pay-6-real.jpg',
+  '/images/services/srv-pay-3-real.jpg',
+  '/images/services/payroll-records-real.jpg',
+];
+
+function matchServicePhoto(srv, kind) {
+  const id = (srv.id || '').toLowerCase();
+  const title = (srv.title || '').toLowerCase();
+  const map = kind === 'recruitment' ? RECRUITMENT_IMAGES : PAYROLL_IMAGES;
+  if (map[srv.id]) return map[srv.id];
+
+  if (kind === 'recruitment') {
+    if (title.includes('permanent') || id.includes('permanent')) return '/images/services/executive-talent.webp';
+    if (title.includes('temp') || title.includes('contract')) return '/images/services/srv-rec-2-real.jpg';
+    if (title.includes('bulk') || title.includes('volume')) return '/images/services/workforce-advisory.webp';
+    if (title.includes('executive') || title.includes('leadership')) return '/images/services/srv-rec-3-real.jpg';
+    if (title.includes('campus') || title.includes('fresher')) return '/images/services/srv-rec-6-real.jpg';
+    if (title.includes('sourc') || title.includes('screen')) return '/images/services/recruitment-sourcing-real.jpg';
+    if (title.includes('interview') || title.includes('schedul')) return '/images/services/recruitment-interview-band-real.jpg';
+    if (title.includes('tech') || title.includes('niche')) return '/images/services/srv-rec-4-real.jpg';
+    if (title.includes('lateral')) return '/images/services/srv-rec-5-real.jpg';
+    if (title.includes('rpo') || title.includes('outsourc')) return '/images/services/srv-rec-1-real.jpg';
+  } else {
+    if (title.includes('processing')) return '/images/services/payroll-hero-real.jpg';
+    if (title.includes('salary') || title.includes('disbursement')) return '/images/services/payroll-governance.webp';
+    if (title.includes('payslip')) return '/images/services/srv-pay-1-real.jpg';
+    if (title.includes('attendance') || title.includes('leave')) return '/images/services/payroll-subpage-real.jpg';
+    if (title.includes('pf') || title.includes('esi') || title.includes('statutory')) return '/images/services/srv-pay-4-real.jpg';
+    if (title.includes('report') || title.includes('documentation')) return '/images/services/srv-pay-5-real.jpg';
+    if (title.includes('settlement') || title.includes('final')) return '/images/services/srv-pay-6-real.jpg';
+  }
+  return null;
+}
+
+function assignUniqueServiceImages(list, kind) {
+  const pool = kind === 'recruitment' ? RECRUITMENT_PHOTO_POOL : PAYROLL_PHOTO_POOL;
+  const used = new Set();
+
+  return list.map((srv, idx) => {
+    const isLegacyAi = srv.image && /\/srv-.*\.webp$/i.test(srv.image);
+    const customReal = srv.image && !isLegacyAi && !used.has(srv.image) ? srv.image : null;
+    const preferred = matchServicePhoto(srv, kind);
+
+    let chosen = null;
+    if (preferred && !used.has(preferred)) {
+      chosen = preferred;
+    } else if (customReal) {
+      chosen = customReal;
+    } else {
+      chosen = pool.find((img) => !used.has(img)) || pool[idx % pool.length];
+    }
+
+    used.add(chosen);
+    return { ...srv, resolvedImage: chosen };
+  });
+}
 
 const DEFAULT_RECRUITMENT = [
   {
@@ -51,7 +136,7 @@ const DEFAULT_RECRUITMENT = [
     title: 'Permanent Recruitment',
     description: 'Hiring qualified professionals for long-term positions.',
     icon: 'UserCheck',
-    image: '/images/services/srv-permanent-recruitment.webp',
+    image: '/images/services/executive-talent.webp',
     order_index: 1,
   },
   {
@@ -60,7 +145,7 @@ const DEFAULT_RECRUITMENT = [
     title: 'Temporary & Contract Staffing',
     description: 'Providing skilled professionals for temporary and project-based requirements.',
     icon: 'Clock',
-    image: '/images/services/srv-temp-staffing.webp',
+    image: '/images/services/srv-rec-2-real.jpg',
     order_index: 2,
   },
   {
@@ -69,7 +154,7 @@ const DEFAULT_RECRUITMENT = [
     title: 'Leadership Hiring',
     description: 'Identifying experienced professionals for managerial and leadership roles.',
     icon: 'Briefcase',
-    image: '/images/services/srv-leadership-hiring.webp',
+    image: '/images/services/srv-rec-3-real.jpg',
     order_index: 3,
   },
   {
@@ -78,7 +163,7 @@ const DEFAULT_RECRUITMENT = [
     title: 'Niche Talent Acquisition',
     description: 'Attracting specialized professionals with expertise for unique and hard-to-fill positions.',
     icon: 'Target',
-    image: '/images/services/srv-niche-talent.webp',
+    image: '/images/services/srv-rec-4-real.jpg',
     order_index: 4,
   },
   {
@@ -87,7 +172,7 @@ const DEFAULT_RECRUITMENT = [
     title: 'Lateral Hiring',
     description: 'Recruiting experienced professionals to meet specific business requirements.',
     icon: 'TrendingUp',
-    image: '/images/services/srv-lateral-hiring.webp',
+    image: '/images/services/recruitment-sourcing-real.jpg',
     order_index: 5,
   },
   {
@@ -96,7 +181,7 @@ const DEFAULT_RECRUITMENT = [
     title: 'Recruitment Process Outsourcing (RPO)',
     description: 'End-to-end recruitment lifecycle management and talent acquisition outsourcing.',
     icon: 'Layers',
-    image: '/images/services/srv-rpo.webp',
+    image: '/images/services/workforce-advisory.webp',
     order_index: 6,
   },
 ];
@@ -108,7 +193,7 @@ const DEFAULT_PAYROLL = [
     title: 'Payroll Processing',
     description: 'Accurate and timely monthly payroll calculation and execution.',
     icon: 'Calculator',
-    image: '/images/services/srv-payroll-processing.webp',
+    image: '/images/services/payroll-hero-real.jpg',
     order_index: 1,
   },
   {
@@ -117,7 +202,7 @@ const DEFAULT_PAYROLL = [
     title: 'Salary Calculation & Disbursement',
     description: 'Managing salary components, deductions, and employee payment coordination.',
     icon: 'Coins',
-    image: '/images/services/srv-salary-disbursement.webp',
+    image: '/images/services/payroll-governance.webp',
     order_index: 2,
   },
   {
@@ -126,7 +211,7 @@ const DEFAULT_PAYROLL = [
     title: 'Attendance & Leave Management',
     description: 'Tracking employee attendance, leave records, and payroll inputs.',
     icon: 'CalendarCheck',
-    image: '/images/services/srv-attendance-leave.webp',
+    image: '/images/services/payroll-subpage-real.jpg',
     order_index: 3,
   },
   {
@@ -135,7 +220,7 @@ const DEFAULT_PAYROLL = [
     title: 'PF & ESI Support',
     description: 'Supporting PF and ESI enrollment, contribution calculations, and compliance documentation.',
     icon: 'ShieldCheck',
-    image: '/images/services/srv-pf-esi-support.webp',
+    image: '/images/services/srv-pay-4-real.jpg',
     order_index: 4,
   },
   {
@@ -144,7 +229,7 @@ const DEFAULT_PAYROLL = [
     title: 'Payroll Reports & Documentation',
     description: 'Generating audit-ready payroll reports, employee salary registers, and documentation.',
     icon: 'FileSpreadsheet',
-    image: '/images/services/srv-payroll-reports.webp',
+    image: '/images/services/srv-pay-5-real.jpg',
     order_index: 5,
   },
   {
@@ -153,7 +238,7 @@ const DEFAULT_PAYROLL = [
     title: 'Full & Final Settlement',
     description: 'Managing final salary calculations, deductions, and employee exit settlement documentation.',
     icon: 'CheckCircle2',
-    image: '/images/services/srv-full-final-settlement.webp',
+    image: '/images/services/srv-pay-6-real.jpg',
     order_index: 6,
   },
 ];
@@ -171,10 +256,10 @@ export default function Services({ onOpenConsultModal }) {
     return 'recruitment';
   });
 
-  const [services, setServices] = useState({
+  const services = {
     recruitment: DEFAULT_RECRUITMENT,
     payroll: DEFAULT_PAYROLL,
-  });
+  };
 
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Permanent Recruitment');
@@ -202,28 +287,6 @@ export default function Services({ onOpenConsultModal }) {
       setActivePractice('recruitment');
     }
   }, [location.hash, location.search, location.pathname]);
-
-  // Fetch live services from backend
-  useEffect(() => {
-    fetch('/api/services')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch services');
-        return res.json();
-      })
-      .then((data) => {
-        if (data.success && Array.isArray(data.services) && data.services.length > 0) {
-          const rec = data.services.filter((s) => s.line === 'RECRUITMENT');
-          const pay = data.services.filter((s) => s.line === 'PAYROLL');
-          setServices({
-            recruitment: rec.length > 0 ? rec : DEFAULT_RECRUITMENT,
-            payroll: pay.length > 0 ? pay : DEFAULT_PAYROLL,
-          });
-        }
-      })
-      .catch((err) => {
-        console.warn('Using default services list:', err.message);
-      });
-  }, []);
 
   const handleSelectPractice = (practiceKey) => {
     setActivePractice(practiceKey);
@@ -262,7 +325,7 @@ export default function Services({ onOpenConsultModal }) {
           minHeight: 'clamp(460px, 52vh, 560px)',
           display: 'flex',
           alignItems: 'center',
-          backgroundImage: `linear-gradient(90deg, rgba(250, 248, 245, 0.98) 0%, rgba(250, 248, 245, 0.93) 48%, rgba(250, 248, 245, 0.65) 75%, rgba(250, 248, 245, 0.22) 100%), url(${activePractice === 'payroll' ? '/images/services/payroll-hero.webp' : '/images/services/recruitment-hero.webp'
+          backgroundImage: `linear-gradient(90deg, rgba(250, 248, 245, 0.98) 0%, rgba(250, 248, 245, 0.93) 48%, rgba(250, 248, 245, 0.65) 75%, rgba(250, 248, 245, 0.22) 100%), url(${activePractice === 'payroll' ? '/images/services/srv-pay-2-real.jpg' : '/images/services/recruitment-hero-real.jpg'
             })`,
           backgroundPosition: 'right center',
           backgroundSize: 'cover',
@@ -447,10 +510,10 @@ export default function Services({ onOpenConsultModal }) {
               })}
             </div>
 
-            {/* Responsive Card Grid: 6 Recruitment Services with Left Thumbnail Images */}
+            {/* Responsive Card Grid: Recruitment Services with Unique Left Thumbnail Images */}
             <div className="recruitment-card-grid">
-              {services.recruitment.map((srv) => {
-                const cardImg = srv.image || RECRUITMENT_IMAGES[srv.id] || '/images/services/srv-permanent-recruitment.webp';
+              {assignUniqueServiceImages(services.recruitment, 'recruitment').map((srv) => {
+                const cardImg = srv.resolvedImage;
                 return (
                   <div
                     key={srv.id}
@@ -782,10 +845,10 @@ export default function Services({ onOpenConsultModal }) {
               })}
             </div>
 
-            {/* Responsive Card Grid: 6 Payroll Services with Left Thumbnail Images */}
+            {/* Responsive Card Grid: Payroll Services with Unique Left Thumbnail Images */}
             <div className="payroll-card-grid">
-              {services.payroll.map((srv) => {
-                const cardImg = srv.image || PAYROLL_IMAGES[srv.id] || '/images/services/srv-payroll-processing.webp';
+              {assignUniqueServiceImages(services.payroll, 'payroll').map((srv) => {
+                const cardImg = srv.resolvedImage;
                 return (
                   <div
                     key={srv.id}
@@ -984,7 +1047,7 @@ export default function Services({ onOpenConsultModal }) {
           backgroundColor: '#05163c',
           color: 'var(--white)',
           padding: '84px 0',
-          backgroundImage: `linear-gradient(90deg, rgba(5, 22, 60, 0.98) 0%, rgba(5, 22, 60, 0.92) 42%, rgba(5, 22, 60, 0.60) 70%, rgba(5, 22, 60, 0.15) 100%), url(/images/services/talent-cta-banner.webp)`,
+          backgroundImage: `linear-gradient(90deg, rgba(5, 22, 60, 0.98) 0%, rgba(5, 22, 60, 0.92) 42%, rgba(5, 22, 60, 0.60) 70%, rgba(5, 22, 60, 0.15) 100%), url(/images/services/services-cta-real.jpg)`,
           backgroundPosition: 'right center',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
